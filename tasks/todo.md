@@ -212,3 +212,150 @@ File paths below are proposed locations, not claims that files already exist.
   requests return null. All 58 tests, API typecheck, and build passed, including
   planning after resume and skipping planning on clarification exhaustion.
   This slice used simulated provider responses, not additional live Groq calls.
+- Adzuna configuration: added readAdzunaConfig using the user's existing
+  ADZUNA_API_ID and ADZUNA_API_KEY names; updated .env.example. Local validation
+  confirms both values are present/non-empty without revealing them. All 65
+  tests and API typecheck passed. No authenticated Adzuna requests made;
+  service acceptance of the credentials is still unverified.
+- Adzuna schemas: defined explicit supported-country search inputs with bounded
+  page size and posting age, plus job/page response schemas that tolerate missing
+  optional salary/company/location fields and numeric/string predicted-pay flags.
+  All 83 tests and API typecheck passed. No network client or live Adzuna calls
+  yet. Credential values are not accepted as model/tool input.
+- Adzuna page client: searchAdzunaPage validates arguments, uses HTTPS and
+  URLSearchParams, reads credentials server-side, enforces a 10-second timeout,
+  rejects redirects, validates JSON results, and reports sanitized typed errors.
+  It makes one attempt only and is not connected to startup or graph execution.
+  All 97 tests and API typecheck passed. Verification used simulated fetch
+  responses only; zero authenticated Adzuna calls made.
+- First approved live Adzuna search: exactly one HTTP attempt for Data Analyst,
+  Bangalore, page 1, 50 results, 30-day window. Provider returned HTTP 400.
+  No retry and no fixture saved. Exact rejection details were not retained by
+  the sanitized client; credentials and live response schema remain unverified.
+  Treat as one trial call spent and consult the Adzuna plan's call ledger.
+- Credential verification via direct curl: HTTP 200, `count` 212, five real
+  Bangalore postings returned. Credentials are valid; the earlier HTTP 400 was
+  not an auth failure. Public spec confirms the client's `sort_by`/`sort_dir`
+  values are legal. Two authenticated attempts total; dashboard still shows no
+  recorded hits. No further live calls made; client parity with curl still
+  unverified.
+- Client parity and fixture: found `sort_dir` is rejected by Adzuna in practice
+  despite appearing in its published schema. Removed it; `sort_by=date` alone is
+  newest-first. The approved client run then returned HTTP 200 with 50 unique
+  postings (4 with salary bounds, 0 predicted) and saved a credential-free
+  fixture under the now-git-ignored `.local/adzuna/`. Six total authenticated
+  attempts; conservatively 19 calls remain.
+- Jobs tool wrapper: added createSearchJobsTool using LangChain tool(), the
+  existing Adzuna input schema, and an injectable one-page search function.
+  Construction does not fetch; invocation preserves sanitized client errors
+  without retrying. All 100 tests and API typecheck passed using simulated
+  responses only. No model binding, graph changes, or live API calls this slice.
+- Search model binding: added createSearchModel, which binds search_jobs to
+  Groq without structured-output configuration or executing the tool.
+  All 101 tests and API typecheck passed after correcting fake fetch injection.
+  The initial test setup accidentally sent one Groq request with a dummy key
+  (401); no real credentials or Adzuna calls used. Graph wiring is unchanged.
+- Bounded search execution: executeSearch accepts a model AIMessage, requires
+  exactly one valid search_jobs call, validates its arguments, and invokes the
+  tool once. Invalid/multiple/unknown calls spend no search attempt; sanitized
+  client failures propagate without retry. All 108 tests and API typecheck pass.
+  No live API calls or graph changes. This bounds one handler invocation, not
+  the eventual whole-run budget; graph-level budgeting remains to be wired.
+- Search planning prerequisite: searchPlan now requires a supported lowercase
+  country code, reusing the Adzuna input schema's country enum. Planning prompt
+  includes India/US examples rather than a hardcoded country default. Updated
+  simulated planning responses and API expectations. All 111 tests and API
+  typecheck pass; no live calls. Search execution is not yet graph-wired.
+- Search node: createSearchJobsNode connects the bound model to executeSearch,
+  returning searchResponse. It requires a clarified plan and enforces matching
+  country/location, an approved title variant, page 1, 50 results, and the planned
+  date window before calling the client. All 120 tests and API typecheck pass
+  with simulated transports. No live calls; graph/state wiring and whole-run
+  budgeting remain for subsequent slices.
+- Graph search integration: added nullable searchResponse state and wired
+  planSearch → searchJobs → END. createScoutGraph accepts an injected search
+  client for offline verification. Both request/resume API responses include the
+  page and use search_completed after a successful search (including empty pages).
+  Clarification paths make no search calls until clear; checkpointed results
+  preserve the page. API tests and graph tests use simulated models/searches.
+  All 122 tests pass; API typecheck and build pass. No live calls. README warns
+  that clear requests now spend one Adzuna call. Search failures still propagate
+  to the existing generic HTTP 500 handler; user-facing failure/run-budget states
+  and pagination/broadening are not implemented in this slice.
+- Approved real end-to-end check: one Adzuna attempt through POST /requests;
+  verification script failed before retaining its summary or new fixture.
+  No retry. Offline inspection of the older fixture shows Adzuna embeds app ID
+  in utm_source URLs (no access key or Groq key), likely triggering the new
+  script's credential guard. Full live-flow success remains unconfirmed.
+  Seven authenticated attempts total; conservatively 18 calls remain.
+- Offline verification fix: saved a reusable src/scripts/verify-search.ts with
+  an explicit --live guard, one-attempt transport, pre-save outcome summary,
+  stage-aware sanitized failures, and JSON-safe credential-value redaction.
+  Regression checks cover application-ID attribution, encoded/escaped keys,
+  overlapping values, and numeric fields. Offline processing preserved 50
+  postings in a new redacted local fixture; original fixture left unchanged.
+  No-flag invocation refuses network activity. All 126 tests, API typecheck,
+  and build pass. No new API calls; whole-flow live success remains unverified.
+- Approved live verification succeeded: POST /requests returned HTTP 201 and
+  search_completed for Data Analyst, Bangalore, India. Exactly one Adzuna
+  attempt; provider count 212; 50 unique postings, 4 with salary bounds and
+  none flagged predicted. Redacted fixture saved at
+  .local/adzuna/graph-data-analyst-bangalore-1797072173957.json; offline check
+  confirms configured credential values are absent. Eight total attempts;
+  conservatively 17 calls remain. No retry or additional live searches.
+- Posting normalization slice: added jobPostingSchema and normalizePostings.
+  Provider fields become consistent camelCase fields; optional missing/blank
+  labels become null, predicted-pay flags become boolean/null, and repeated
+  Adzuna IDs keep their first copy. Distinct IDs are not fuzzy-merged. Provider
+  salary bounds are preserved without inferring currency/pay period.
+  All 135 tests and API typecheck pass. Offline normalization of the latest
+  redacted fixture retained 50 unique postings, including 4 with salary bounds.
+  No API calls. Graph/state integration and relevance filtering remain next.
+- Normalized postings state: added postings (default []) to ScoutState and wired
+  searchJobs → normalizePostings → END. The pure normalization node returns only
+  the postings state update, leaving the raw searchResponse unchanged.
+  Checkpoint verification covers normalized deduplication, empty responses,
+  and clarification defaults. All 138 tests, API typecheck, and build pass.
+  No live calls; API response shape unchanged. Relevance filtering remains next.
+- Relevance classifier slice: createFilterPostingsNode uses structured output
+  to classify normalized postings against the clarified request and agreed plan.
+  Processes batches of at most 25; retains relevant postings and exclusion
+  reasons. Rejects missing, duplicate, or invented posting decisions rather than
+  silently dropping evidence. Empty input makes no model calls. All 145 tests,
+  API typecheck, and build pass using simulated responses, including 201
+  postings across nine batches. No live Groq/Adzuna calls. Classifier accuracy
+  has not been live-evaluated; graph wiring/state fields remain next.
+- Relevance state integration: added relevantPostings and excludedPostings
+  (both default []) and wired normalizePostings → filterPostings → END.
+  The filter's partial-update type now derives from ScoutStateData.
+  Checkpointed relevance results preserve all raw/normalized evidence and
+  exclusion reasons; empty and clarification paths keep empty result lists.
+  All 146 tests, API typecheck, and build pass using simulated responses.
+  No live calls or API response changes. Nonempty live searches now also make
+  relevance model calls in batches of 25; sufficiency routing remains next.
+- Sufficiency policy slice: decideNextSearch returns a typed/schema-defined
+  analyse/fetch_next_page/broaden_search decision using unique relevant count,
+  the plan target, current-query page metadata, and attempt counters. Stops at
+  four HTTP attempts or after two exhausted broadenings, marking targetMet=false
+  when limited. Missing provider counts use full/partial-page evidence; empty
+  pages never cause blind pagination. All 158 tests, API typecheck, and build
+  pass. No live calls. The helper is not graph-wired yet; counters, accumulation,
+  and actual pagination/broadening execution remain subsequent slices.
+- Search progress/decision storage: ScoutState now includes searchProgress
+  (lastSearch null, searchAttempts 0, broadeningAttempts 0) and searchDecision
+  (null). Progress uses validated Adzuna arguments for the actual last search
+  and bounded integer counters. Checkpoint round-trip verified with populated
+  progress/decision updates. All 164 tests and API typecheck pass. No live calls.
+  Storage only: existing search nodes do not populate these new fields yet;
+  live attempt accounting, sufficiency-node wiring, and routing remain next.
+- Recorded search progress and sufficiency: searchJobs stores validated executed
+  arguments, increments attempts only when invoking the search client, and
+  checkpoints sanitized Adzuna failures instead of throwing away their count.
+  Guard prevents calls after four attempts. Graph conditionally stops on
+  searchError; successful searches run normalization/filtering/checkSufficiency.
+  The latter stores a decision from relevant counts and actual last-page metadata.
+  API returns 502/search_failed with sanitized error for failed searches.
+  All 174 tests, API typecheck, and build pass, including checkpointed failures
+  and a next-page decision with exactly one API attempt. No live calls.
+  Decisions are not executed yet: pagination, cumulative merging, and broadening
+  remain next; broadeningAttempts stays unchanged until broadening is implemented.

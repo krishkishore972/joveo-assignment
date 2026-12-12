@@ -36,16 +36,20 @@ export function createApp(graph?: ReturnType<typeof createScoutGraph>) {
       { configurable: { thread_id: threadId } },
     );
 
-    res.status(201).json({
+    res.status(state.searchError ? 502 : 201).json({
       threadId,
       status: isInterrupted(state)
         ? "awaiting_clarification"
-        : state.clarity === "clear"
-          ? "ready_for_search"
-          : "needs_information",
+        : state.searchError
+          ? "search_failed"
+          : state.searchResponse !== null
+            ? "search_completed"
+            : "needs_information",
       request: state.request,
       questions: state.questions,
       searchPlan: state.searchPlan,
+      searchResponse: state.searchResponse,
+      ...(state.searchError ? { searchError: state.searchError } : {}),
     });
   });
 
@@ -83,16 +87,20 @@ export function createApp(graph?: ReturnType<typeof createScoutGraph>) {
       new Command({ resume: result.data.answer }),
       config,
     );
-    res.json({
+    res.status(state.searchError ? 502 : 200).json({
       threadId,
       status: isInterrupted(state)
         ? "awaiting_clarification"
-        : state.clarity === "clear"
-          ? "ready_for_search"
-          : "needs_information",
+        : state.searchError
+          ? "search_failed"
+          : state.searchResponse !== null
+            ? "search_completed"
+            : "needs_information",
       request: state.request,
       questions: state.questions,
       searchPlan: state.searchPlan,
+      searchResponse: state.searchResponse,
+      ...(state.searchError ? { searchError: state.searchError } : {}),
     });
   });
 

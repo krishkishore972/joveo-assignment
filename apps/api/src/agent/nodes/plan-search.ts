@@ -10,6 +10,9 @@ not generic engineers across Texas.
 Choose 1–4 closely related job-title variants. Preserve the requested seniority
 and work arrangement when choosing titles; do not invent missing preferences.
 Keep the agreed location scope; do not broaden it or include unrelated roles.
+Include the supported lowercase Adzuna country code for the agreed location:
+Bangalore, India means "in"; Austin, Texas means "us". Never default every
+request to the same country.
 Start with postings from the last 30 days and a target of 100 unique postings.
 This is only a plan: do not claim that any postings have been fetched.`;
 

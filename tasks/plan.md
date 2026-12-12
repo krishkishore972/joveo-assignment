@@ -91,6 +91,11 @@ quietly claim the original schedule still holds.
 
 ## Risks and mitigations
 
+Adzuna's pending-activation account has a 25-test-call allowance. Follow the
+verified access contract and call budget in [adzuna-plan.md](./adzuna-plan.md)
+before making authenticated requests. No live Adzuna calls have been made as
+part of that documentation review.
+
 | Risk | Mitigation |
 | --- | --- |
 | Jobs API access/coverage | Verify first; switch to another permitted public jobs API early if necessary |

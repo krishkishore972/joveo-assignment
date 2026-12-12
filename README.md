@@ -80,8 +80,24 @@ Run commands from the repository root.
 
 4. Open [http://localhost:3000](http://localhost:3000).
 
-This currently starts the Next.js starter, not the talent agent. No LLM or jobs
-API credentials are needed for the scaffold.
+The web UI is currently the Next.js starter. The talent-agent API runs separately
+with `pnpm --filter api dev`; copy `apps/api/.env.example` to `apps/api/.env` and
+provide Groq and Adzuna credentials.
+
+`POST /requests` assesses clarity and pauses for clarification if necessary.
+`POST /requests/:threadId/resume` continues a paused thread with `{ "answer": "..." }`.
+A clear request now plans and executes one Adzuna search page, then returns
+`status: "search_completed"` with `searchPlan` and `searchResponse`. An empty
+page also completes the search; this does not mean a full brief is ready.
+**Submitting a clear request (or clarifying one) consumes a live Adzuna call.**
+Starting the server or checking `/health` does not.
+
+After filtering, graph state records the executed search, its attempt count, and
+a sufficiency decision. The decision is not yet executed: pagination and
+broadening are still pending. A failed Adzuna attempt is counted and checkpointed;
+the API returns HTTP 502 with `status: "search_failed"` and a sanitized
+`searchError` (code and optional upstream status, represented as null if absent).
+Failures stop the run without automatic retry.
 
 ### Available commands
 
@@ -96,7 +112,20 @@ API credentials are needed for the scaffold.
 | `pnpm --filter web build` | Build only the web application                                   |
 | `pnpm --filter web start` | Serve the built web application; build it first                  |
 
-There is no test script yet.
+API verification: `pnpm --filter api test` and `pnpm --filter api check-types`.
+Tests use simulated provider responses, not live jobs API calls.
+
+For an explicitly approved live check, run from `apps/api`:
+
+```sh
+pnpm exec tsx --env-file=.env src/scripts/verify-search.ts --live
+```
+
+This permits at most one Adzuna attempt, reports the HTTP/search outcome before
+saving, and writes a redacted fixture under git-ignored `.local/adzuna/`.
+Known credential values (including application-ID attribution in source URLs)
+are replaced with `[REDACTED]` in saved strings. Use those redacted links for
+offline testing only. Without `--live`, the script exits without network access.
 
 ## Planned workflow
 

@@ -6,6 +6,7 @@ import { searchPlanSchema } from "../src/agent/schemas.js";
 it("builds a plan using the request and clarification answers", async () => {
   let modelInput = "";
   const plan = {
+    country: "us",
     titleVariants: ["Software Engineer", "Software Developer"],
     location: "Austin, Texas",
     postedWithinDays: 30,
@@ -47,12 +48,22 @@ it("builds a plan using the request and clarification answers", async () => {
 });
 
 it.each([
-  { titleVariants: [], location: "Austin", postedWithinDays: 30, targetPostings: 100 },
-  { titleVariants: ["Engineer"], location: " ", postedWithinDays: 30, targetPostings: 100 },
-  { titleVariants: ["Engineer"], location: "Austin", postedWithinDays: 0, targetPostings: 100 },
-  { titleVariants: ["Engineer"], location: "Austin", postedWithinDays: 30, targetPostings: 501 },
+  { country: "us", titleVariants: [], location: "Austin", postedWithinDays: 30, targetPostings: 100 },
+  { country: "us", titleVariants: ["Engineer"], location: " ", postedWithinDays: 30, targetPostings: 100 },
+  { country: "us", titleVariants: ["Engineer"], location: "Austin", postedWithinDays: 0, targetPostings: 100 },
+  { country: "us", titleVariants: ["Engineer"], location: "Austin", postedWithinDays: 30, targetPostings: 501 },
 ])("rejects invalid search plans: %j", (plan) => {
   expect(searchPlanSchema.safeParse(plan).success).toBe(false);
+});
+
+it.each([undefined, "xx", "US"])("rejects missing or unsupported country %j", (country) => {
+  expect(searchPlanSchema.safeParse({
+    country,
+    titleVariants: ["Software Engineer"],
+    location: "Austin, Texas",
+    postedWithinDays: 30,
+    targetPostings: 100,
+  }).success).toBe(false);
 });
 
 it("does not plan a search while the request is still ambiguous", async () => {

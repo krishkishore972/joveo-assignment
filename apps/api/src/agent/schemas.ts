@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { adzunaSearchInputSchema } from "../jobs/adzuna-schemas.js";
 
 export const hiringRequestSchema = z.strictObject({
   role: z.string().trim().min(1).max(120),
@@ -22,6 +23,7 @@ export const resumeRequestSchema = z.strictObject({
 });
 
 export const searchPlanSchema = z.strictObject({
+  country: adzunaSearchInputSchema.shape.country,
   titleVariants: z.array(z.string().trim().min(1).max(120)).min(1).max(4),
   location: z.string().trim().min(1).max(160),
   postedWithinDays: z.number().int().min(1).max(90),

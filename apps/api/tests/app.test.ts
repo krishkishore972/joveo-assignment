@@ -1,9 +1,13 @@
 import { once } from "node:events";
 import type { AddressInfo } from "node:net";
 import { ChatGroq } from "@langchain/groq";
-import { afterAll, beforeAll, expect, it } from "vitest";
+import { afterAll, beforeAll, expect, it, vi } from "vitest";
 import { createApp } from "../src/app.js";
 import { createScoutGraph } from "../src/agent/graph.js";
+import { AdzunaApiError } from "../src/jobs/adzuna-client.js";
+
+const searchPage = { count: 0, results: [] };
+const search = vi.fn().mockResolvedValue(searchPage);
 
 const graph = createScoutGraph(
   new ChatGroq({
@@ -12,6 +16,39 @@ const graph = createScoutGraph(
     fetch: async (_url: unknown, init: RequestInit) => {
       const body = JSON.parse(String(init.body));
       const input = JSON.parse(body.messages.at(-1).content);
+      if (body.tools) {
+        return Response.json({
+          id: "search-test",
+          object: "chat.completion",
+          created: 0,
+          model: "openai/gpt-oss-120b",
+          choices: [
+            {
+              index: 0,
+              finish_reason: "tool_calls",
+              message: {
+                role: "assistant",
+                content: null,
+                tool_calls: [
+                  {
+                    id: "call_search",
+                    type: "function",
+                    function: {
+                      name: "search_jobs",
+                      arguments: JSON.stringify({
+                        country: input.country,
+                        query: input.titleVariants[0],
+                        location: input.location,
+                        maxDaysOld: input.postedWithinDays,
+                      }),
+                    },
+                  },
+                ],
+              },
+            },
+          ],
+        });
+      }
       const isClear =
         input.request.role !== "Engineer" ||
         input.clarificationHistory.some((entry: { answer: string }) =>
@@ -33,6 +70,8 @@ const graph = createScoutGraph(
               content: JSON.stringify(
                 planning
                   ? {
+                      country:
+                        input.request.location === "Bangalore" ? "in" : "us",
                       titleVariants: [
                         input.request.role === "Engineer"
                           ? "Software Engineer"
@@ -57,6 +96,7 @@ const graph = createScoutGraph(
       });
     },
   }),
+  search,
 );
 const app = createApp(graph);
 const server = app.listen(0, "127.0.0.1");
@@ -85,6 +125,29 @@ it("returns 404 for an unknown route", async () => {
   expect((await fetch(`${baseUrl}/does-not-exist`)).status).toBe(404);
 });
 
+it("reports a failed search without exposing provider details or retrying", async () => {
+  const callsBefore = search.mock.calls.length;
+  search.mockRejectedValueOnce(new AdzunaApiError("HTTP_ERROR", 429));
+  const response = await fetch(`${baseUrl}/requests`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ role: "Data Analyst", location: "Bangalore" }),
+  });
+
+  expect(response.status).toBe(502);
+  const body = await response.json();
+  expect(body).toMatchObject({
+    status: "search_failed",
+    searchResponse: null,
+    searchError: { code: "HTTP_ERROR", status: 429 },
+  });
+  expect(search.mock.calls.length - callsBefore).toBe(1);
+  const saved = await graph.getState({
+    configurable: { thread_id: body.threadId },
+  });
+  expect(saved.values.searchProgress.searchAttempts).toBe(1);
+});
+
 it("accepts a hiring request and returns normalized input", async () => {
   const response = await fetch(`${baseUrl}/requests`, {
     method: "POST",
@@ -98,15 +161,17 @@ it("accepts a hiring request and returns normalized input", async () => {
   expect(response.status).toBe(201);
   expect(await response.json()).toEqual({
     threadId: expect.any(String),
-    status: "ready_for_search",
+    status: "search_completed",
     request: { role: "Data Analyst", location: "Bangalore", currency: "INR" },
     questions: [],
     searchPlan: {
+      country: "in",
       titleVariants: ["Data Analyst"],
       location: "Bangalore",
       postedWithinDays: 30,
       targetPostings: 100,
     },
+    searchResponse: searchPage,
   });
 });
 
@@ -123,6 +188,7 @@ it("returns clarification questions and saves the run under its thread ID", asyn
     status: "awaiting_clarification",
     questions: ["Which discipline?", "Which city?"],
     searchPlan: null,
+    searchResponse: null,
   });
   const saved = await graph.getState({
     configurable: { thread_id: body.threadId },
@@ -189,14 +255,16 @@ it("resumes the existing thread and preserves its clarification history", async 
   expect(response.status).toBe(200);
   expect(await response.json()).toMatchObject({
     threadId: started.threadId,
-    status: "ready_for_search",
+    status: "search_completed",
     questions: [],
     searchPlan: {
+      country: "us",
       titleVariants: ["Software Engineer"],
       location: "Austin, Texas",
       postedWithinDays: 30,
       targetPostings: 100,
     },
+    searchResponse: searchPage,
   });
   const saved = await graph.getState({
     configurable: { thread_id: started.threadId },
@@ -226,7 +294,7 @@ it("rejects invalid answers without consuming the paused run", async () => {
     answer: "Software engineer in Austin",
   });
   expect(response.status).toBe(200);
-  expect((await response.json()).status).toBe("ready_for_search");
+  expect((await response.json()).status).toBe("search_completed");
 });
 
 it("returns 404 for a thread that does not exist", async () => {
