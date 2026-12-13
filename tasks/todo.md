@@ -211,14 +211,21 @@ also passed; relevance/extraction quality still needs review before submission.
 - Completed with a 1-call Adzuna budget per run: clear 50 retrieved/13 relevant
   (22 Groq attempts); ambiguous asked two questions, resumed, 50 retrieved/24
   relevant (37 attempts). Source links drop the Adzuna `utm_source` application ID.
-- Verify: validate saved JSON against the report schema; manually inspect Markdown.
+- Verify: both `brief.json` files pass `marketBriefSchema`; re-rendering each with
+  `renderBrief` reproduces the committed `brief.md` byte-for-byte, and
+  `response.markdown` equals it. A repaired URL artifact (a stray `]` left by the
+  earlier manual `utm_source` strip, which also affected state/response JSON) was
+  fixed; 13 sample files now carry no credentials, no `utm_source`, and no stray
+  brackets.
 - Dependencies: 10; UI is not required. Scope: sample artifacts only.
 
 ### 13. Finish setup docs and one-page write-up — 75 minutes
-- [ ] README matches actual setup, scripts, environment variables, workflow, and limitations.
-- [ ] Write-up explains graph/state, pause/resume, TypeScript equivalents,
+- [x] README matches actual setup, scripts, environment variables, workflow, and limitations.
+- [x] Write-up explains graph/state, pause/resume, TypeScript equivalents,
   confidence/outlook choices, failure modes, and next steps.
-- [ ] Include sample instructions and a graph diagram or readable graph description.
+- [x] Include sample instructions and a graph diagram or readable graph description.
+- `docs/write-up.md` has the graph, evidence and failure rules, sample results, and
+  next steps in under 800 words.
 - Verify: follow setup instructions independently; review write-up length and accuracy.
 - Dependencies: 12. Scope: small; `README.md`, `.env.example`, `docs/write-up.md`.
 
@@ -229,10 +236,17 @@ also passed; relevance/extraction quality still needs review before submission.
 ## Tomorrow evening — verify and submit
 
 ### 14. Clean-setup and security check — 1 hour
-- [ ] Install from lockfile in a clean environment; documented build/check/test commands pass.
+- [x] Install from lockfile in a clean environment; documented build/check/test commands pass.
 - [ ] Run a fresh clear request and ambiguous request; inspect numbers and exports.
-- [ ] Confirm secrets/PDF are not tracked, check logs/screenshots, and document
-  in-memory checkpoint limitations and any remaining failures.
+  Deferred: only one Adzuna call remains, and the committed samples are the live evidence.
+- [x] Confirm secrets are not tracked. The assessment PDF **is tracked at HEAD**
+  (introduced in `e3fbc54`) and must be purged from history before publication.
+- [x] Clean copy of the tree (no `node_modules`, `.env`, `.local`) installs with
+  `pnpm install --frozen-lockfile` in 8s; `pnpm check-types`, `pnpm build`,
+  `pnpm lint`, and 326 API tests pass. `.env.example` documents every variable.
+  Tracked files contain no credential patterns; `.env`, `.local/`, `dist`, and
+  `.next/` are ignored. Remaining risk: the 188 KB assessment PDF at HEAD and in
+  `e3fbc54`; nothing else untracked or suspicious appears in the tree.
 - Verify: record actual command outcomes here; do not claim unrun checks passed.
 - Dependencies: 12–13. Scope: verification; focused fixes only.
 

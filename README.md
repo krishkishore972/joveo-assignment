@@ -11,10 +11,12 @@ The Turborepo scaffold is initialized. It contains a Next.js starter application
 and shared UI, linting, and TypeScript configuration packages.
 
 The Express API implements clarification/resume, budgeted Adzuna search, evidence
-analysis, and validated JSON/Markdown briefs. The complete pipeline is verified
-offline and in one live limited-evidence run; quality review, remaining sample
-runs, and submission deliverables remain pending.
-The web application is still the starter UI.
+analysis, and validated JSON/Markdown briefs. Two real sample runs are committed
+under `samples/`, and the design is described in
+[`docs/write-up.md`](docs/write-up.md). The web application is still the starter UI.
+
+Remaining before submission: clean-install verification, a short walkthrough,
+repository publication, and the optional web flow.
 
 ## Repository structure
 
@@ -33,6 +35,8 @@ The web application is still the starter UI.
 │   ├── eslint-config/            # Shared ESLint rules (@repo/eslint-config)
 │   └── typescript-config/        # Base, Next.js, and React library TS configs
 ├── AGENTS.md                     # Repository instructions for coding agents
+├── docs/write-up.md              # One-page design note and graph description
+├── samples/                      # Two real runs with briefs and run notes
 ├── package.json                  # Root scripts and tool versions
 ├── pnpm-lock.yaml                # Dependency lockfile
 ├── pnpm-workspace.yaml           # Registers apps/* and packages/*
@@ -425,7 +429,7 @@ and pay period. Skill confidence is capped at Low/Medium for these sample sizes.
 - [x] Add tests (326) and a minimal HTTP API for clarification and report downloads.
 - [x] Add `.env.example` without secrets.
 - [x] Save two real sample runs in `samples/`: clear and ambiguous requests.
-- [ ] Add the one-page architecture and limitations write-up.
+- [x] Add the one-page architecture and limitations write-up (`docs/write-up.md`).
 - [ ] Add the optional web UI (submit request, answer questions, download reports).
 - [ ] Record the 2–3 minute walkthrough.
 
