@@ -2,6 +2,7 @@ import { expect, it } from "vitest";
 import { checkSufficiency } from "../src/agent/nodes/check-sufficiency.js";
 
 const state = {
+  maxSearchCalls: 4,
   searchPlan: {
     country: "in" as const,
     titleVariants: ["Data Analyst"],
@@ -20,6 +21,7 @@ const state = {
     },
     searchAttempts: 1,
     broadeningAttempts: 0,
+    triedQueries: ["Data Analyst"],
   },
   searchResponse: {
     count: 212,

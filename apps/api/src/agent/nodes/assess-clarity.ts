@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { createModel } from "../model.js";
+import { invokeWithGroqRetry } from "../groq-retry.js";
 import type { ScoutStateData } from "../state.js";
 
 const claritySchema = z.object({
@@ -29,16 +30,20 @@ export function createAssessClarityNode(model = createModel()) {
   return async (
     state: ScoutStateData,
   ): Promise<Pick<ScoutStateData, "clarity" | "questions">> => {
-    const result = claritySchema.parse(await assessor.invoke([
-      { role: "system", content: instructions },
-      {
-        role: "user",
-        content: JSON.stringify({
-          request: state.request,
-          clarificationHistory: state.clarificationHistory,
-        }),
-      },
-    ]));
+    const result = claritySchema.parse(
+      await invokeWithGroqRetry(() =>
+        assessor.invoke([
+          { role: "system", content: instructions },
+          {
+            role: "user",
+            content: JSON.stringify({
+              request: state.request,
+              clarificationHistory: state.clarificationHistory,
+            }),
+          },
+        ]),
+      ),
+    );
 
     if (result.isClear !== (result.questions.length === 0)) {
       throw new Error("Clarity assessment returned inconsistent questions");

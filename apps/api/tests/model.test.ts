@@ -48,6 +48,7 @@ it("sends the configured model and exposes tool calls", async () => {
   expect(body.model).toBe("openai/gpt-oss-120b");
   expect(body.tools[0].function.name).toBe("search_jobs");
   expect(body.response_format).toBeUndefined();
+  expect(body.max_completion_tokens).toBe(4096);
 });
 
 it("uses strict JSON schema without search tools for structured output", async () => {

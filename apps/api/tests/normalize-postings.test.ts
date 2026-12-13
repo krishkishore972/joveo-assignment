@@ -24,6 +24,8 @@ it("standardizes provider fields without inventing missing data", () => {
       salaryMin: null,
       salaryMax: null,
       salaryIsPredicted: null,
+      salaryCurrency: null,
+      salaryPeriod: null,
     },
   ]);
 });
@@ -59,6 +61,21 @@ it.each([
     location: "Austin, Texas",
     sourceUrl: "https://www.adzuna.com/details/123",
   });
+});
+
+it("removes the application ID from published source links", () => {
+  const [posting] = normalizePostings(
+    [{
+      ...job,
+      redirect_url:
+        "https://www.adzuna.in/details/123?utm_medium=api&utm_source=ba0123456789abcdef&utm_campaign=api",
+    }],
+    "in",
+  );
+
+  expect(posting?.sourceUrl).toBe(
+    "https://www.adzuna.in/details/123?utm_medium=api&utm_campaign=api",
+  );
 });
 
 it("keeps the first copy of an ID without merging distinct ads with the same title", () => {

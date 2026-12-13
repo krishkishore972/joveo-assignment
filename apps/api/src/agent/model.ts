@@ -9,6 +9,7 @@ export function createModel(config = readGroqConfig()) {
     reasoningEffort: "low",
     maxTokens: 4096,
     timeout: 30_000,
-    maxRetries: 2,
+    // Invocation-level TPM recovery avoids nested retries and the billing-link heuristic.
+    maxRetries: 0,
   });
 }

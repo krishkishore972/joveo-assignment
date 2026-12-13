@@ -1,4 +1,5 @@
 import { createModel } from "../model.js";
+import { invokeWithGroqRetry } from "../groq-retry.js";
 import { searchPlanSchema } from "../schemas.js";
 import type { ScoutStateData } from "../state.js";
 
@@ -29,16 +30,20 @@ export function createPlanSearchNode(model = createModel()) {
       throw new Error("Clarify the hiring request before planning a search");
     }
 
-    const searchPlan = searchPlanSchema.parse(await planner.invoke([
-      { role: "system", content: instructions },
-      {
-        role: "user",
-        content: JSON.stringify({
-          request: state.request,
-          clarificationHistory: state.clarificationHistory,
-        }),
-      },
-    ]));
+    const searchPlan = searchPlanSchema.parse(
+      await invokeWithGroqRetry(() =>
+        planner.invoke([
+          { role: "system", content: instructions },
+          {
+            role: "user",
+            content: JSON.stringify({
+              request: state.request,
+              clarificationHistory: state.clarificationHistory,
+            }),
+          },
+        ]),
+      ),
+    );
 
     return { searchPlan };
   };

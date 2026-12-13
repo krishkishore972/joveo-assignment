@@ -2,6 +2,7 @@ import { expect, it } from "vitest";
 import {
   decideNextSearch,
   searchProgressSchema,
+  getUnusedTitleVariants,
 } from "../src/jobs/search-sufficiency.js";
 
 it("initializes progress without claiming a search already happened", () => {
@@ -9,6 +10,7 @@ it("initializes progress without claiming a search already happened", () => {
     lastSearch: null,
     searchAttempts: 0,
     broadeningAttempts: 0,
+    triedQueries: [],
   });
 });
 
@@ -22,6 +24,7 @@ it.each([
 });
 
 const input = {
+  availableTitleVariants: 3,
   relevantCount: 40,
   targetPostings: 100,
   page: 1,
@@ -31,6 +34,35 @@ const input = {
   searchAttempts: 1,
   broadeningAttempts: 0,
 };
+
+it("does not broaden when no unused approved title variant remains", () => {
+  expect(
+    decideNextSearch({
+      ...input,
+      returnedPostings: 0,
+      availableTitleVariants: 0,
+    }),
+  ).toMatchObject({
+    action: "analyse",
+    reason: "searches_exhausted",
+    targetMet: false,
+  });
+});
+
+it("selects unused title variants without case-only duplicates", () => {
+  expect(
+    getUnusedTitleVariants(
+      [
+        "Data Analyst",
+        "data analyst",
+        "BI Analyst",
+        "bi analyst",
+        "Reporting Analyst",
+      ],
+      ["DATA ANALYST"],
+    ),
+  ).toEqual(["BI Analyst", "Reporting Analyst"]);
+});
 
 it("stops once the relevant target is met, regardless of the market match count", () => {
   expect(decideNextSearch({ ...input, relevantCount: 100 })).toMatchObject({
@@ -96,6 +128,16 @@ it("stops at the API-attempt budget even if more pages are available", () => {
     reason: "call_budget_reached",
     targetMet: false,
     nextPage: null,
+  });
+});
+
+it("honors a smaller approved call budget", () => {
+  expect(
+    decideNextSearch({ ...input, searchAttempts: 2, maxSearchCalls: 2 }),
+  ).toMatchObject({
+    action: "analyse",
+    reason: "call_budget_reached",
+    targetMet: false,
   });
 });
 

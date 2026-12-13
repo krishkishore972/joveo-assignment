@@ -3,8 +3,15 @@ import { Command, isInterrupted } from "@langchain/langgraph";
 import express, { type ErrorRequestHandler } from "express";
 import { createScoutGraph } from "./agent/graph.js";
 import { hiringRequestSchema, resumeRequestSchema } from "./agent/schemas.js";
+import { searchCallBudgetSchema } from "./jobs/search-sufficiency.js";
+import { renderBrief } from "./agent/render-brief.js";
 
-export function createApp(graph?: ReturnType<typeof createScoutGraph>) {
+export function createApp(
+  graph?: ReturnType<typeof createScoutGraph>,
+  reportGraphError?: (failure: { threadId: string; error: unknown }) => void,
+  maxSearchCalls = 4,
+) {
+  const callBudget = searchCallBudgetSchema.parse(maxSearchCalls);
   const app = express();
 
   app.disable("x-powered-by");
@@ -29,10 +36,11 @@ export function createApp(graph?: ReturnType<typeof createScoutGraph>) {
     }
 
     // Reuse one graph/checkpointer per server, not one per HTTP request.
-    graph ??= createScoutGraph();
     const threadId = randomUUID();
+    res.locals.threadId = threadId;
+    graph ??= createScoutGraph();
     const state = await graph.invoke(
-      { request: result.data },
+      { request: result.data, maxSearchCalls: callBudget },
       { configurable: { thread_id: threadId } },
     );
 
@@ -42,13 +50,23 @@ export function createApp(graph?: ReturnType<typeof createScoutGraph>) {
         ? "awaiting_clarification"
         : state.searchError
           ? "search_failed"
-          : state.searchResponse !== null
-            ? "search_completed"
-            : "needs_information",
+          : state.searchDecision?.targetMet === false
+            ? "limited_evidence"
+            : state.searchResponse !== null
+              ? "search_completed"
+              : "needs_information",
       request: state.request,
       questions: state.questions,
       searchPlan: state.searchPlan,
       searchResponse: state.searchResponse,
+      searchDecision: state.searchDecision,
+      evidenceCounts: {
+        retrieved: state.postings.length,
+        relevant: state.relevantPostings.length,
+        excluded: state.excludedPostings.length,
+      },
+      brief: state.brief,
+      markdown: state.brief ? renderBrief(state.brief).markdown : null,
       ...(state.searchError ? { searchError: state.searchError } : {}),
     });
   });
@@ -67,6 +85,7 @@ export function createApp(graph?: ReturnType<typeof createScoutGraph>) {
     }
 
     const { threadId } = req.params;
+    res.locals.threadId = threadId;
     const config = { configurable: { thread_id: threadId } };
     if (!graph) {
       res.status(404).json({ error: "THREAD_NOT_FOUND" });
@@ -93,13 +112,23 @@ export function createApp(graph?: ReturnType<typeof createScoutGraph>) {
         ? "awaiting_clarification"
         : state.searchError
           ? "search_failed"
-          : state.searchResponse !== null
-            ? "search_completed"
-            : "needs_information",
+          : state.searchDecision?.targetMet === false
+            ? "limited_evidence"
+            : state.searchResponse !== null
+              ? "search_completed"
+              : "needs_information",
       request: state.request,
       questions: state.questions,
       searchPlan: state.searchPlan,
       searchResponse: state.searchResponse,
+      searchDecision: state.searchDecision,
+      evidenceCounts: {
+        retrieved: state.postings.length,
+        relevant: state.relevantPostings.length,
+        excluded: state.excludedPostings.length,
+      },
+      brief: state.brief,
+      markdown: state.brief ? renderBrief(state.brief).markdown : null,
       ...(state.searchError ? { searchError: state.searchError } : {}),
     });
   });
@@ -120,7 +149,18 @@ export function createApp(graph?: ReturnType<typeof createScoutGraph>) {
     } else if (type === "entity.too.large") {
       res.status(413).json({ error: "PAYLOAD_TOO_LARGE" });
     } else {
-      res.status(500).json({ error: "INTERNAL_ERROR" });
+      const threadId = res.locals.threadId as string | undefined;
+      if (threadId) {
+        try {
+          reportGraphError?.({ threadId, error });
+        } catch {
+          // A diagnostic callback must not expose errors through Express's fallback.
+        }
+      }
+      res.status(500).json({
+        error: "INTERNAL_ERROR",
+        ...(threadId ? { threadId } : {}),
+      });
     }
   };
 

@@ -1,0 +1,9 @@
+{
+  "questions": [
+    "Which engineering discipline are you looking for (e.g., software, civil, mechanical, etc.)?",
+    "Do you want positions in a specific city within Texas, or are you open to the entire state?"
+  ],
+  "answer": "Software Engineer focused on backend services, statewide Texas; full-time onsite roles are fine.",
+  "resumeHttpStatus": 200,
+  "statusAfterResume": "limited_evidence"
+}

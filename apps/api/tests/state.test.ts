@@ -1,6 +1,7 @@
 import { END, MemorySaver, START, StateGraph } from "@langchain/langgraph";
 import { expect, it } from "vitest";
 import { ScoutState } from "../src/agent/state.js";
+import { summarizeMarket } from "../src/agent/market-statistics.js";
 
 it("initializes clarification state without losing the hiring request", async () => {
   const graph = new StateGraph(ScoutState)
@@ -22,12 +23,19 @@ it("initializes clarification state without losing the hiring request", async ()
     postings: [],
     relevantPostings: [],
     excludedPostings: [],
+    postingSkills: [],
+    skillFrequencies: [],
+    skillInputTruncatedIds: [],
+    marketStats: null,
+    brief: null,
     searchProgress: {
       lastSearch: null,
       searchAttempts: 0,
       broadeningAttempts: 0,
+      triedQueries: [],
     },
     searchDecision: null,
+    maxSearchCalls: 4,
     searchError: null,
   });
 });
@@ -44,6 +52,7 @@ it("checkpoints search progress and a decision without losing the request", asyn
     },
     searchAttempts: 1,
     broadeningAttempts: 0,
+    triedQueries: ["Data Analyst"],
   };
   const searchDecision = {
     action: "fetch_next_page" as const,
@@ -83,4 +92,46 @@ it("applies a partial update while preserving other state fields", async () => {
   expect(result.clarity).toBe("needs_clarification");
   expect(result.questions).toEqual(["Which engineering discipline?"]);
   expect(result.clarificationAttempts).toBe(0);
+});
+
+it("checkpoints skill evidence and truncation metadata as a partial state update", async () => {
+  const postingSkills = [
+    {
+      id: "job-1",
+      skills: [{ name: "SQL", evidence: "SQL queries" }],
+    },
+  ];
+  const graph = new StateGraph(ScoutState)
+    .addNode("recordSkills", () => ({
+      postingSkills,
+      skillInputTruncatedIds: ["job-1"],
+    }))
+    .addEdge(START, "recordSkills")
+    .addEdge("recordSkills", END)
+    .compile({ checkpointer: new MemorySaver() });
+  const request = { role: "Data Analyst", location: "Bangalore" };
+  const config = { configurable: { thread_id: "skill-evidence" } };
+  await graph.invoke({ request }, config);
+  const saved = await graph.getState(config);
+
+  expect(saved.values.postingSkills).toEqual(postingSkills);
+  expect(saved.values.skillInputTruncatedIds).toEqual(["job-1"]);
+  expect(saved.values.request).toEqual(request);
+});
+
+it("checkpoints market statistics without replacing other state fields", async () => {
+  const marketStats = summarizeMarket([], new Date("2026-12-12T12:00:00Z"));
+  const graph = new StateGraph(ScoutState)
+    .addNode("recordStats", () => ({ marketStats }))
+    .addEdge(START, "recordStats")
+    .addEdge("recordStats", END)
+    .compile({ checkpointer: new MemorySaver() });
+  const request = { role: "Data Analyst", location: "Bangalore" };
+  const config = { configurable: { thread_id: "market-statistics" } };
+  await graph.invoke({ request }, config);
+  const saved = await graph.getState(config);
+
+  expect(saved.values.marketStats).toEqual(marketStats);
+  expect(saved.values.request).toEqual(request);
+  expect(saved.values.postingSkills).toEqual([]);
 });

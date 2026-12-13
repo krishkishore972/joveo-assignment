@@ -1,10 +1,16 @@
 import { z } from "zod";
 import { adzunaSearchInputSchema } from "./adzuna-schemas.js";
 
+export const searchCallBudgetSchema = z.number().int().min(1).max(4);
+
 export const searchProgressSchema = z.strictObject({
   lastSearch: adzunaSearchInputSchema.nullable().default(null),
   searchAttempts: z.number().int().min(0).max(4).default(0),
   broadeningAttempts: z.number().int().min(0).max(2).default(0),
+  triedQueries: z
+    .array(z.string().trim().min(1).max(200))
+    .max(3)
+    .default(() => []),
 });
 
 export const searchDecisionSchema = z.strictObject({
@@ -31,7 +37,22 @@ type SufficiencyInput = {
   providerMatchCount: number | undefined;
   searchAttempts: number;
   broadeningAttempts: number;
+  maxSearchCalls?: number;
+  availableTitleVariants: number;
 };
+
+export function getUnusedTitleVariants(
+  titleVariants: readonly string[],
+  triedQueries: readonly string[],
+): string[] {
+  const seen = new Set(triedQueries.map((query) => query.trim().toLowerCase()));
+  return titleVariants.filter((query) => {
+    const key = query.trim().toLowerCase();
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
 
 export function decideNextSearch(input: SufficiencyInput): SearchDecision {
   if (input.relevantCount >= input.targetPostings) {
@@ -42,7 +63,7 @@ export function decideNextSearch(input: SufficiencyInput): SearchDecision {
       nextPage: null,
     };
   }
-  if (input.searchAttempts >= 4) {
+  if (input.searchAttempts >= (input.maxSearchCalls ?? 4)) {
     return {
       action: "analyse",
       reason: "call_budget_reached",
@@ -65,7 +86,7 @@ export function decideNextSearch(input: SufficiencyInput): SearchDecision {
       nextPage: input.page + 1,
     };
   }
-  if (input.broadeningAttempts < 2) {
+  if (input.broadeningAttempts < 2 && input.availableTitleVariants > 0) {
     return {
       action: "broaden_search",
       reason: "current_search_exhausted",

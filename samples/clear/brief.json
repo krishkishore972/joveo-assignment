@@ -1,0 +1,456 @@
+{
+  "scope": {
+    "role": "Data analyst",
+    "location": "Bangalore",
+    "country": "in"
+  },
+  "summary": [
+    "The brief covers data analyst positions in Bangalore, India.",
+    "The evidence comes from a limited sample of job adverts, with skill mentions such as SQL, data analytics, Power BI, PySpark and Python.",
+    "Because the sample is incomplete and salary data is unavailable, no pay band can be recommended."
+  ],
+  "statistics": {
+    "asOf": "2026-12-13T10:10:24.453Z",
+    "sampleSize": 13,
+    "employers": {
+      "knownPostingCount": 13,
+      "unknownPostingCount": 0,
+      "distinctEmployerCount": 11,
+      "top": [
+        {
+          "name": "Cisco",
+          "postingCount": 2,
+          "postingIds": [
+            "6001461608",
+            "6002218969"
+          ]
+        },
+        {
+          "name": "MiQ",
+          "postingCount": 2,
+          "postingIds": [
+            "5996252513",
+            "5996267281"
+          ]
+        },
+        {
+          "name": "Azira",
+          "postingCount": 1,
+          "postingIds": [
+            "5998119869"
+          ]
+        },
+        {
+          "name": "Cushman & Wakefield",
+          "postingCount": 1,
+          "postingIds": [
+            "5996255177"
+          ]
+        },
+        {
+          "name": "Kyndryl",
+          "postingCount": 1,
+          "postingIds": [
+            "6000805227"
+          ]
+        },
+        {
+          "name": "Labcorp",
+          "postingCount": 1,
+          "postingIds": [
+            "6000805333"
+          ]
+        },
+        {
+          "name": "Schneider Electric",
+          "postingCount": 1,
+          "postingIds": [
+            "5996926719"
+          ]
+        },
+        {
+          "name": "Scripbox",
+          "postingCount": 1,
+          "postingIds": [
+            "5997996462"
+          ]
+        },
+        {
+          "name": "Smiths Detection",
+          "postingCount": 1,
+          "postingIds": [
+            "5996767200"
+          ]
+        },
+        {
+          "name": "State Street",
+          "postingCount": 1,
+          "postingIds": [
+            "5998138358"
+          ]
+        }
+      ]
+    },
+    "recency": {
+      "last7Days": 11,
+      "last30Days": 11,
+      "olderThan30Days": 0,
+      "invalidDateCount": 0,
+      "futureDateCount": 2
+    },
+    "salaries": {
+      "disclosedPostingCount": 1,
+      "disclosurePercentage": 7.69,
+      "comparablePostingCount": 0,
+      "excluded": {
+        "missingBounds": 12,
+        "predicted": 0,
+        "unknownPrediction": 0,
+        "invalidBounds": 0,
+        "unknownContext": 1
+      },
+      "groups": []
+    }
+  },
+  "skills": [
+    {
+      "name": "SQL",
+      "postingCount": 3,
+      "postingPercentage": 23.08,
+      "postingIds": [
+        "5996767200",
+        "5998119869",
+        "6000805227"
+      ]
+    },
+    {
+      "name": "data analytics",
+      "postingCount": 2,
+      "postingPercentage": 15.38,
+      "postingIds": [
+        "5998138358",
+        "6000805227"
+      ]
+    },
+    {
+      "name": "Power BI",
+      "postingCount": 2,
+      "postingPercentage": 15.38,
+      "postingIds": [
+        "5996767200",
+        "5998138358"
+      ]
+    },
+    {
+      "name": "pyspark",
+      "postingCount": 2,
+      "postingPercentage": 15.38,
+      "postingIds": [
+        "5998119869",
+        "6000805227"
+      ]
+    },
+    {
+      "name": "Python",
+      "postingCount": 2,
+      "postingPercentage": 15.38,
+      "postingIds": [
+        "5998119869",
+        "6000805227"
+      ]
+    },
+    {
+      "name": "advanced analytics",
+      "postingCount": 1,
+      "postingPercentage": 7.69,
+      "postingIds": [
+        "6002220974"
+      ]
+    },
+    {
+      "name": "advanced excel",
+      "postingCount": 1,
+      "postingPercentage": 7.69,
+      "postingIds": [
+        "5998138358"
+      ]
+    },
+    {
+      "name": "aml/kyc",
+      "postingCount": 1,
+      "postingPercentage": 7.69,
+      "postingIds": [
+        "5998138358"
+      ]
+    },
+    {
+      "name": "analytics",
+      "postingCount": 1,
+      "postingPercentage": 7.69,
+      "postingIds": [
+        "5996767200"
+      ]
+    },
+    {
+      "name": "aws",
+      "postingCount": 1,
+      "postingPercentage": 7.69,
+      "postingIds": [
+        "5998119869"
+      ]
+    },
+    {
+      "name": "business intelligence",
+      "postingCount": 1,
+      "postingPercentage": 7.69,
+      "postingIds": [
+        "6002220974"
+      ]
+    },
+    {
+      "name": "credit risk",
+      "postingCount": 1,
+      "postingPercentage": 7.69,
+      "postingIds": [
+        "6000805227"
+      ]
+    },
+    {
+      "name": "dashboard development",
+      "postingCount": 1,
+      "postingPercentage": 7.69,
+      "postingIds": [
+        "5998138358"
+      ]
+    },
+    {
+      "name": "data engineering",
+      "postingCount": 1,
+      "postingPercentage": 7.69,
+      "postingIds": [
+        "5996767200"
+      ]
+    },
+    {
+      "name": "data management",
+      "postingCount": 1,
+      "postingPercentage": 7.69,
+      "postingIds": [
+        "6000805333"
+      ]
+    },
+    {
+      "name": "data modelling",
+      "postingCount": 1,
+      "postingPercentage": 7.69,
+      "postingIds": [
+        "5996767200"
+      ]
+    },
+    {
+      "name": "gis tools",
+      "postingCount": 1,
+      "postingPercentage": 7.69,
+      "postingIds": [
+        "5998119869"
+      ]
+    },
+    {
+      "name": "mi",
+      "postingCount": 1,
+      "postingPercentage": 7.69,
+      "postingIds": [
+        "5998138358"
+      ]
+    },
+    {
+      "name": "pl/sql",
+      "postingCount": 1,
+      "postingPercentage": 7.69,
+      "postingIds": [
+        "6000805227"
+      ]
+    },
+    {
+      "name": "reporting automation",
+      "postingCount": 1,
+      "postingPercentage": 7.69,
+      "postingIds": [
+        "5998138358"
+      ]
+    },
+    {
+      "name": "risk analytics",
+      "postingCount": 1,
+      "postingPercentage": 7.69,
+      "postingIds": [
+        "6000805227"
+      ]
+    },
+    {
+      "name": "sas",
+      "postingCount": 1,
+      "postingPercentage": 7.69,
+      "postingIds": [
+        "6000805227"
+      ]
+    }
+  ],
+  "insights": [
+    {
+      "dimension": "demand",
+      "finding": "The relevant sample contains 13 adverts across 11 named employers.",
+      "confidence": "Medium",
+      "postingCount": 13,
+      "postingIds": [
+        "6002220974",
+        "6002218969",
+        "6001461608",
+        "6000805333",
+        "6000805227",
+        "5998138358",
+        "5998119869",
+        "5997996462",
+        "5996926719",
+        "5996767200",
+        "5996267281",
+        "5996255177",
+        "5996252513"
+      ]
+    },
+    {
+      "dimension": "compensation",
+      "finding": "No verified comparable salary sample is available; a salary estimate cannot be supported.",
+      "confidence": "Low",
+      "postingCount": 0,
+      "postingIds": []
+    },
+    {
+      "dimension": "skills",
+      "finding": "SQL is explicitly mentioned in 3 of 13 relevant snippets (23.08%).",
+      "confidence": "Low",
+      "postingCount": 3,
+      "postingIds": [
+        "5996767200",
+        "5998119869",
+        "6000805227"
+      ]
+    }
+  ],
+  "recommendations": {
+    "suggestedTitle": "Data analyst",
+    "salaryBand": null,
+    "topSkills": [
+      "SQL",
+      "data analytics",
+      "Power BI",
+      "pyspark",
+      "Python"
+    ]
+  },
+  "hiringOutlook": {
+    "label": "Competitive",
+    "reason": "Insufficient evidence to assess hiring difficulty; Competitive is a conservative default, not an observed market result."
+  },
+  "runNotes": {
+    "request": {
+      "role": "Data Analyst",
+      "location": "Bangalore"
+    },
+    "clarificationHistory": [],
+    "postingsRetrieved": 50,
+    "postingsAnalysed": 13,
+    "postingsExcluded": 37,
+    "targetPostings": 100,
+    "targetMet": false,
+    "searchAttempts": 1,
+    "broadeningAttempts": 0,
+    "maxSearchCalls": 1,
+    "stopReason": "call_budget_reached",
+    "assumptions": [
+      "Confidence ceilings: High requires at least fifty supporting postings; Medium at least ten; otherwise Low. These are evidence heuristics, not statistical intervals.",
+      "Skill confidence is capped at Medium because snippets and extraction caps can omit requirements.",
+      "Salary statistics use range midpoints or the available single bound, linear-interpolation quartiles, and separate currency/period groups without conversion.",
+      "Salary recommendations use q1–q3 only for at least five comparable observations with both bounds present.",
+      "The suggested title is the agreed plan's primary title, not an inferred market preference.",
+      "Outlook is a demand proxy: below twenty postings defaults to Competitive; at least one hundred postings, twenty employers and half recent implies Hard to fill; otherwise up to three known employers implies Favourable; remaining cases are Competitive. Candidate supply is unmeasured."
+    ],
+    "limitations": [
+      "Retrieved adverts are a sample, not the total number of open jobs or a measure of candidate supply.",
+      "Adzuna descriptions are snippets; skills are explicit mentions, capped at eight per posting, not exhaustive requirements.",
+      "The target of 100 relevant postings was not reached; collection stopped because call_budget_reached.",
+      "Sparse evidence: interpretations are directional only.",
+      "1 non-predicted salary records lack verified currency or period and were not compared.",
+      "No comparable salary group matches the available evidence and requested currency; no pay band is recommended.",
+      "Invalid and future dates are excluded from recency windows and reported separately."
+    ],
+    "attribution": "The Adzuna API"
+  },
+  "sources": [
+    {
+      "id": "6002220974",
+      "title": "Data Analyst",
+      "url": "https://www.adzuna.in/details/6002220974?utm_medium=api]"
+    },
+    {
+      "id": "6002218969",
+      "title": "Data Analyst",
+      "url": "https://www.adzuna.in/details/6002218969?utm_medium=api]"
+    },
+    {
+      "id": "6001461608",
+      "title": "Data Analyst",
+      "url": "https://www.adzuna.in/details/6001461608?utm_medium=api]"
+    },
+    {
+      "id": "6000805333",
+      "title": "Clinical Data Analyst II",
+      "url": "https://www.adzuna.in/details/6000805333?utm_medium=api]"
+    },
+    {
+      "id": "6000805227",
+      "title": "Data Analyst",
+      "url": "https://www.adzuna.in/details/6000805227?utm_medium=api]"
+    },
+    {
+      "id": "5998138358",
+      "title": "AML/KYC Management Information (MI) & Reporting - Senior Associate",
+      "url": "https://www.adzuna.in/details/5998138358?utm_medium=api]"
+    },
+    {
+      "id": "5998119869",
+      "title": "GIS Analyst - Data Solutions",
+      "url": "https://www.adzuna.in/details/5998119869?utm_medium=api]"
+    },
+    {
+      "id": "5997996462",
+      "title": "Senior Data Analyst",
+      "url": "https://www.adzuna.in/details/5997996462?utm_medium=api]"
+    },
+    {
+      "id": "5996926719",
+      "title": "Lead, Digital Governance and IT Data Analyst",
+      "url": "https://www.adzuna.in/details/5996926719?utm_medium=api]"
+    },
+    {
+      "id": "5996767200",
+      "title": "Senior Data Analyst",
+      "url": "https://www.adzuna.in/details/5996767200?utm_medium=api]"
+    },
+    {
+      "id": "5996267281",
+      "title": "Sr Product Analyst",
+      "url": "https://www.adzuna.in/details/5996267281?utm_medium=api]"
+    },
+    {
+      "id": "5996255177",
+      "title": "Salesforce Data & Reporting Analyst",
+      "url": "https://www.adzuna.in/details/5996255177?utm_medium=api]"
+    },
+    {
+      "id": "5996252513",
+      "title": "Data Analyst II",
+      "url": "https://www.adzuna.in/details/5996252513?utm_medium=api]"
+    }
+  ]
+}

@@ -1,0 +1,667 @@
+{
+  "scope": {
+    "role": "Software Engineer",
+    "location": "Texas",
+    "country": "us"
+  },
+  "summary": [
+    "The brief examines recent Software Engineer postings in Texas, US.",
+    "Adzuna data provides a sample of job adverts, with skill mentions such as back‑end, devops, front‑end, full‑stack and machine learning.",
+    "The analysis is limited by the sample size, truncated skill lists and the inability to derive comparable pay information."
+  ],
+  "statistics": {
+    "asOf": "2026-12-13T10:23:25.469Z",
+    "sampleSize": 24,
+    "employers": {
+      "knownPostingCount": 24,
+      "unknownPostingCount": 0,
+      "distinctEmployerCount": 14,
+      "top": [
+        {
+          "name": "DataAnnotation",
+          "postingCount": 5,
+          "postingIds": [
+            "6002099189",
+            "6002105154",
+            "6002144321",
+            "6002144324",
+            "6002145522"
+          ]
+        },
+        {
+          "name": "Pinnacle Technical Resources",
+          "postingCount": 5,
+          "postingIds": [
+            "6002043794",
+            "6002046289",
+            "6002046791",
+            "6002047540",
+            "6002047594"
+          ]
+        },
+        {
+          "name": "Apple",
+          "postingCount": 2,
+          "postingIds": [
+            "6002105596",
+            "6002288794"
+          ]
+        },
+        {
+          "name": "JPMorganChase",
+          "postingCount": 2,
+          "postingIds": [
+            "6002205543",
+            "6002285799"
+          ]
+        },
+        {
+          "name": "Blue Origin",
+          "postingCount": 1,
+          "postingIds": [
+            "6002129908"
+          ]
+        },
+        {
+          "name": "Capital One",
+          "postingCount": 1,
+          "postingIds": [
+            "6002269003"
+          ]
+        },
+        {
+          "name": "Cloudera",
+          "postingCount": 1,
+          "postingIds": [
+            "6002289368"
+          ]
+        },
+        {
+          "name": "FINRA",
+          "postingCount": 1,
+          "postingIds": [
+            "6002253282"
+          ]
+        },
+        {
+          "name": "GD Information Technology",
+          "postingCount": 1,
+          "postingIds": [
+            "6002176116"
+          ]
+        },
+        {
+          "name": "Genesis10",
+          "postingCount": 1,
+          "postingIds": [
+            "6002047691"
+          ]
+        }
+      ]
+    },
+    "recency": {
+      "last7Days": 24,
+      "last30Days": 24,
+      "olderThan30Days": 0,
+      "invalidDateCount": 0,
+      "futureDateCount": 0
+    },
+    "salaries": {
+      "disclosedPostingCount": 11,
+      "disclosurePercentage": 45.83,
+      "comparablePostingCount": 0,
+      "excluded": {
+        "missingBounds": 0,
+        "predicted": 13,
+        "unknownPrediction": 0,
+        "invalidBounds": 0,
+        "unknownContext": 11
+      },
+      "groups": []
+    }
+  },
+  "skills": [
+    {
+      "name": "back-end",
+      "postingCount": 5,
+      "postingPercentage": 20.83,
+      "postingIds": [
+        "6002099189",
+        "6002105154",
+        "6002144321",
+        "6002144324",
+        "6002145522"
+      ]
+    },
+    {
+      "name": "devops",
+      "postingCount": 5,
+      "postingPercentage": 20.83,
+      "postingIds": [
+        "6002099189",
+        "6002105154",
+        "6002144321",
+        "6002144324",
+        "6002145522"
+      ]
+    },
+    {
+      "name": "front-end",
+      "postingCount": 5,
+      "postingPercentage": 20.83,
+      "postingIds": [
+        "6002099189",
+        "6002105154",
+        "6002144321",
+        "6002144324",
+        "6002145522"
+      ]
+    },
+    {
+      "name": "full-stack",
+      "postingCount": 5,
+      "postingPercentage": 20.83,
+      "postingIds": [
+        "6002099189",
+        "6002105154",
+        "6002144321",
+        "6002144324",
+        "6002145522"
+      ]
+    },
+    {
+      "name": "machine learning",
+      "postingCount": 5,
+      "postingPercentage": 20.83,
+      "postingIds": [
+        "6002099189",
+        "6002105154",
+        "6002144321",
+        "6002144324",
+        "6002145522"
+      ]
+    },
+    {
+      "name": "aws",
+      "postingCount": 2,
+      "postingPercentage": 8.33,
+      "postingIds": [
+        "6002047540",
+        "6002269003"
+      ]
+    },
+    {
+      "name": "Java",
+      "postingCount": 2,
+      "postingPercentage": 8.33,
+      "postingIds": [
+        "6002046791",
+        "6002269003"
+      ]
+    },
+    {
+      "name": "Python",
+      "postingCount": 2,
+      "postingPercentage": 8.33,
+      "postingIds": [
+        "6002047540",
+        "6002176116"
+      ]
+    },
+    {
+      "name": ".net",
+      "postingCount": 1,
+      "postingPercentage": 4.17,
+      "postingIds": [
+        "6002259707"
+      ]
+    },
+    {
+      "name": "agile",
+      "postingCount": 1,
+      "postingPercentage": 4.17,
+      "postingIds": [
+        "6002205543"
+      ]
+    },
+    {
+      "name": "agile methodologies",
+      "postingCount": 1,
+      "postingPercentage": 4.17,
+      "postingIds": [
+        "6002043794"
+      ]
+    },
+    {
+      "name": "apache iceberg",
+      "postingCount": 1,
+      "postingPercentage": 4.17,
+      "postingIds": [
+        "6002289368"
+      ]
+    },
+    {
+      "name": "apis",
+      "postingCount": 1,
+      "postingPercentage": 4.17,
+      "postingIds": [
+        "6002289368"
+      ]
+    },
+    {
+      "name": "application resiliency",
+      "postingCount": 1,
+      "postingPercentage": 4.17,
+      "postingIds": [
+        "6002043794"
+      ]
+    },
+    {
+      "name": "azure",
+      "postingCount": 1,
+      "postingPercentage": 4.17,
+      "postingIds": [
+        "6002047691"
+      ]
+    },
+    {
+      "name": "cloud development",
+      "postingCount": 1,
+      "postingPercentage": 4.17,
+      "postingIds": [
+        "6002043794"
+      ]
+    },
+    {
+      "name": "continuous integration",
+      "postingCount": 1,
+      "postingPercentage": 4.17,
+      "postingIds": [
+        "6002043794"
+      ]
+    },
+    {
+      "name": "core java",
+      "postingCount": 1,
+      "postingPercentage": 4.17,
+      "postingIds": [
+        "6002043794"
+      ]
+    },
+    {
+      "name": "devsecops",
+      "postingCount": 1,
+      "postingPercentage": 4.17,
+      "postingIds": [
+        "6002176116"
+      ]
+    },
+    {
+      "name": "distributed systems",
+      "postingCount": 1,
+      "postingPercentage": 4.17,
+      "postingIds": [
+        "6002105596"
+      ]
+    },
+    {
+      "name": "full stack",
+      "postingCount": 1,
+      "postingPercentage": 4.17,
+      "postingIds": [
+        "6002047540"
+      ]
+    },
+    {
+      "name": "go",
+      "postingCount": 1,
+      "postingPercentage": 4.17,
+      "postingIds": [
+        "6002105596"
+      ]
+    },
+    {
+      "name": "golang",
+      "postingCount": 1,
+      "postingPercentage": 4.17,
+      "postingIds": [
+        "6002269003"
+      ]
+    },
+    {
+      "name": "kubernetes",
+      "postingCount": 1,
+      "postingPercentage": 4.17,
+      "postingIds": [
+        "6002289368"
+      ]
+    },
+    {
+      "name": "large language model (llm) fine-tuning",
+      "postingCount": 1,
+      "postingPercentage": 4.17,
+      "postingIds": [
+        "6002176116"
+      ]
+    },
+    {
+      "name": "machine learning operations",
+      "postingCount": 1,
+      "postingPercentage": 4.17,
+      "postingIds": [
+        "6002176116"
+      ]
+    },
+    {
+      "name": "microsoft azure",
+      "postingCount": 1,
+      "postingPercentage": 4.17,
+      "postingIds": [
+        "6002047691"
+      ]
+    },
+    {
+      "name": "observability platform",
+      "postingCount": 1,
+      "postingPercentage": 4.17,
+      "postingIds": [
+        "6002105596"
+      ]
+    },
+    {
+      "name": "react",
+      "postingCount": 1,
+      "postingPercentage": 4.17,
+      "postingIds": [
+        "6002047540"
+      ]
+    },
+    {
+      "name": "relational database",
+      "postingCount": 1,
+      "postingPercentage": 4.17,
+      "postingIds": [
+        "6002176116"
+      ]
+    },
+    {
+      "name": "sap pi/po",
+      "postingCount": 1,
+      "postingPercentage": 4.17,
+      "postingIds": [
+        "6002046791"
+      ]
+    },
+    {
+      "name": "security",
+      "postingCount": 1,
+      "postingPercentage": 4.17,
+      "postingIds": [
+        "6002043794"
+      ]
+    },
+    {
+      "name": "SQL",
+      "postingCount": 1,
+      "postingPercentage": 4.17,
+      "postingIds": [
+        "6002289368"
+      ]
+    },
+    {
+      "name": "test driven development",
+      "postingCount": 1,
+      "postingPercentage": 4.17,
+      "postingIds": [
+        "6002043794"
+      ]
+    },
+    {
+      "name": "trino",
+      "postingCount": 1,
+      "postingPercentage": 4.17,
+      "postingIds": [
+        "6002289368"
+      ]
+    },
+    {
+      "name": "web interfaces",
+      "postingCount": 1,
+      "postingPercentage": 4.17,
+      "postingIds": [
+        "6002289368"
+      ]
+    }
+  ],
+  "insights": [
+    {
+      "dimension": "demand",
+      "finding": "The relevant sample contains 24 adverts across 14 named employers.",
+      "confidence": "Medium",
+      "postingCount": 24,
+      "postingIds": [
+        "6002289368",
+        "6002288794",
+        "6002286172",
+        "6002285799",
+        "6002285511",
+        "6002269003",
+        "6002259707",
+        "6002253282",
+        "6002205543",
+        "6002176116",
+        "6002145522",
+        "6002144321",
+        "6002144324",
+        "6002129908",
+        "6002105596",
+        "6002105154",
+        "6002099189",
+        "6002078221",
+        "6002047691",
+        "6002047540",
+        "6002047594",
+        "6002046791",
+        "6002046289",
+        "6002043794"
+      ]
+    },
+    {
+      "dimension": "compensation",
+      "finding": "No verified comparable salary sample is available; a salary estimate cannot be supported.",
+      "confidence": "Low",
+      "postingCount": 0,
+      "postingIds": []
+    },
+    {
+      "dimension": "skills",
+      "finding": "back-end is explicitly mentioned in 5 of 24 relevant snippets (20.83%).",
+      "confidence": "Low",
+      "postingCount": 5,
+      "postingIds": [
+        "6002099189",
+        "6002105154",
+        "6002144321",
+        "6002144324",
+        "6002145522"
+      ]
+    }
+  ],
+  "recommendations": {
+    "suggestedTitle": "Software Engineer",
+    "salaryBand": null,
+    "topSkills": [
+      "back-end",
+      "devops",
+      "front-end",
+      "full-stack",
+      "machine learning"
+    ]
+  },
+  "hiringOutlook": {
+    "label": "Competitive",
+    "reason": "Multiple employers advertise this profile; this is a job-ad competition proxy, not a measurement of candidate supply."
+  },
+  "runNotes": {
+    "request": {
+      "role": "Engineer",
+      "location": "Texas"
+    },
+    "clarificationHistory": [
+      {
+        "questions": [
+          "Which engineering discipline are you looking for (e.g., software, civil, mechanical, etc.)?",
+          "Do you want positions in a specific city within Texas, or are you open to the entire state?"
+        ],
+        "answer": "Software Engineer focused on backend services, statewide Texas; full-time onsite roles are fine."
+      }
+    ],
+    "postingsRetrieved": 50,
+    "postingsAnalysed": 24,
+    "postingsExcluded": 26,
+    "targetPostings": 100,
+    "targetMet": false,
+    "searchAttempts": 1,
+    "broadeningAttempts": 0,
+    "maxSearchCalls": 1,
+    "stopReason": "call_budget_reached",
+    "assumptions": [
+      "Confidence ceilings: High requires at least fifty supporting postings; Medium at least ten; otherwise Low. These are evidence heuristics, not statistical intervals.",
+      "Skill confidence is capped at Medium because snippets and extraction caps can omit requirements.",
+      "Salary statistics use range midpoints or the available single bound, linear-interpolation quartiles, and separate currency/period groups without conversion.",
+      "Salary recommendations use q1–q3 only for at least five comparable observations with both bounds present.",
+      "The suggested title is the agreed plan's primary title, not an inferred market preference.",
+      "Outlook is a demand proxy: below twenty postings defaults to Competitive; at least one hundred postings, twenty employers and half recent implies Hard to fill; otherwise up to three known employers implies Favourable; remaining cases are Competitive. Candidate supply is unmeasured."
+    ],
+    "limitations": [
+      "Retrieved adverts are a sample, not the total number of open jobs or a measure of candidate supply.",
+      "Adzuna descriptions are snippets; skills are explicit mentions, capped at eight per posting, not exhaustive requirements.",
+      "The target of 100 relevant postings was not reached; collection stopped because call_budget_reached.",
+      "11 non-predicted salary records lack verified currency or period and were not compared.",
+      "No comparable salary group matches the available evidence and requested currency; no pay band is recommended."
+    ],
+    "attribution": "The Adzuna API"
+  },
+  "sources": [
+    {
+      "id": "6002289368",
+      "title": "Senior Software Engineer-Full Stack",
+      "url": "https://www.adzuna.com/details/6002289368?utm_medium=api]"
+    },
+    {
+      "id": "6002288794",
+      "title": "Software Engineer: DevOps/Automation Engineer",
+      "url": "https://www.adzuna.com/details/6002288794?utm_medium=api]"
+    },
+    {
+      "id": "6002286172",
+      "title": "Senior Full Stack Software Engineer",
+      "url": "https://www.adzuna.com/details/6002286172?utm_medium=api]"
+    },
+    {
+      "id": "6002285799",
+      "title": "Software Engineer III - Python/Java/Django",
+      "url": "https://www.adzuna.com/land/ad/6002285799?se=ZmUBjd728RGBrqcl8Mb7jQ&utm_medium=api]&v=BA1C4C6E6DFF96F070D197151FD0F7AAAB2C005D"
+    },
+    {
+      "id": "6002285511",
+      "title": "Software Engineer, Infrastructure",
+      "url": "https://www.adzuna.com/details/6002285511?utm_medium=api]"
+    },
+    {
+      "id": "6002269003",
+      "title": "Full-stack Engineer 4 (Java, Golang, AWS) (Enterprise Platforms Technology)",
+      "url": "https://www.adzuna.com/land/ad/6002269003?se=ZmUBjd728RGBrqcl8Mb7jQ&utm_medium=api]&v=502A37B5AE8CFF781A5D784EA7985536C638610E"
+    },
+    {
+      "id": "6002259707",
+      "title": "Full-Stack Software Engineer",
+      "url": "https://www.adzuna.com/land/ad/6002259707?se=ZmUBjd728RGBrqcl8Mb7jQ&utm_medium=api]&v=1AEA66ED43FFF247A7D5022EA9DD7EE85BB60E02"
+    },
+    {
+      "id": "6002253282",
+      "title": "Staff Software Engineer",
+      "url": "https://www.adzuna.com/details/6002253282?utm_medium=api]"
+    },
+    {
+      "id": "6002205543",
+      "title": "Lead Software Engineer",
+      "url": "https://www.adzuna.com/land/ad/6002205543?se=ZmUBjd728RGBrqcl8Mb7jQ&utm_medium=api]&v=F02A922B9CF739C51A983B08E057C20F037940C8"
+    },
+    {
+      "id": "6002176116",
+      "title": "Hybrid Senior Full Stack Software Engineer",
+      "url": "https://www.adzuna.com/land/ad/6002176116?se=ZmUBjd728RGBrqcl8Mb7jQ&utm_medium=api]&v=531637332C2CE38A4800CDDE350296D9AB20F5B1"
+    },
+    {
+      "id": "6002145522",
+      "title": "Frontend Engineer (part-time work from home) - AI Trainer",
+      "url": "https://www.adzuna.com/land/ad/6002145522?se=ZmUBjd728RGBrqcl8Mb7jQ&utm_medium=api]&v=63B3D0E262423F6F748DA4BAB4D2F39EB80F918C"
+    },
+    {
+      "id": "6002144321",
+      "title": "Software Developer (part-time work from home) - AI Trainer",
+      "url": "https://www.adzuna.com/land/ad/6002144321?se=ZmUBjd728RGBrqcl8Mb7jQ&utm_medium=api]&v=537A81CAB64670624284B1BDA1BDF951DACAB098"
+    },
+    {
+      "id": "6002144324",
+      "title": "UI Engineer (part-time work from home) - AI Trainer",
+      "url": "https://www.adzuna.com/land/ad/6002144324?se=ZmUBjd728RGBrqcl8Mb7jQ&utm_medium=api]&v=E025E4CEED3EBAAD3123AD946C35AF871ED2AF95"
+    },
+    {
+      "id": "6002129908",
+      "title": "Automation Software Engineer III, Solar Operations",
+      "url": "https://www.adzuna.com/details/6002129908?utm_medium=api]"
+    },
+    {
+      "id": "6002105596",
+      "title": "Software Engineer Security Server Applications, Enterprise Technology Services",
+      "url": "https://www.adzuna.com/details/6002105596?utm_medium=api]"
+    },
+    {
+      "id": "6002105154",
+      "title": "Data Software Engineer (part-time work from home) - AI Trainer",
+      "url": "https://www.adzuna.com/land/ad/6002105154?se=ZmUBjd728RGBrqcl8Mb7jQ&utm_medium=api]&v=DCB450C5DA0D963D8431F9D3CCA8BFDAF90048FB"
+    },
+    {
+      "id": "6002099189",
+      "title": "Data Software Engineer (part-time work from home) - AI Trainer",
+      "url": "https://www.adzuna.com/land/ad/6002099189?se=ZmUBjd728RGBrqcl8Mb7jQ&utm_medium=api]&v=E915A5D73AD71AFF671998A4A887DD2AB9F8B4BF"
+    },
+    {
+      "id": "6002078221",
+      "title": "Senior Software Engineer",
+      "url": "https://www.adzuna.com/details/6002078221?utm_medium=api]"
+    },
+    {
+      "id": "6002047691",
+      "title": "Azure Cloud Solutions Developer / Engineer",
+      "url": "https://www.adzuna.com/details/6002047691?utm_medium=api]"
+    },
+    {
+      "id": "6002047540",
+      "title": "Full Stack Software Engineer – Python, React & AWS",
+      "url": "https://www.adzuna.com/details/6002047540?utm_medium=api]"
+    },
+    {
+      "id": "6002047594",
+      "title": "Senior Full Stack Software Engineer – Java/Spring Boot & Angular/React",
+      "url": "https://www.adzuna.com/details/6002047594?utm_medium=api]"
+    },
+    {
+      "id": "6002046791",
+      "title": "Senior SAP PI/PO Integration Developer",
+      "url": "https://www.adzuna.com/details/6002046791?utm_medium=api]"
+    },
+    {
+      "id": "6002046289",
+      "title": "Full Stack Developer - Intermediate",
+      "url": "https://www.adzuna.com/details/6002046289?utm_medium=api]"
+    },
+    {
+      "id": "6002043794",
+      "title": "Core Java - Intermediate",
+      "url": "https://www.adzuna.com/details/6002043794?utm_medium=api]"
+    }
+  ]
+}

@@ -5,32 +5,81 @@ import { z } from "zod";
 import { createApp } from "../app.js";
 import { createScoutGraph } from "../agent/graph.js";
 import { createModel } from "../agent/model.js";
+import type { ScoutStateData } from "../agent/state.js";
+import {
+  RelevanceOutputError,
+  type RelevanceOutputIssue,
+} from "../agent/nodes/filter-postings.js";
+import { SkillExtractionError } from "../agent/nodes/extract-skills.js";
 import { readAdzunaConfig, readGroqConfig } from "../config.js";
 import { searchAdzunaPage } from "../jobs/adzuna-client.js";
-import { adzunaSearchResponseSchema } from "../jobs/adzuna-schemas.js";
+import {
+  adzunaSearchInputSchema,
+  adzunaSearchResponseSchema,
+  type AdzunaSearchInput,
+  type AdzunaSearchResponse,
+} from "../jobs/adzuna-schemas.js";
 import { serializeRedactedFixture } from "./redact-fixture.js";
+import { readVerificationBudget } from "./verification-options.js";
 
 const verificationResponseSchema = z.looseObject({
   status: z.string().optional(),
+  threadId: z.string().optional(),
   searchResponse: adzunaSearchResponseSchema.nullish(),
 });
 
-async function verifySearch() {
+async function verifySearch(maxCalls: number) {
   const credentials = readAdzunaConfig();
   const groq = readGroqConfig();
   const secrets = [credentials.appId, credentials.appKey, groq.apiKey];
   let attempts = 0;
+  let blockedAttempts = 0;
+  const pages: Array<{
+    input: AdzunaSearchInput;
+    response: AdzunaSearchResponse;
+  }> = [];
   let stage = "start_server";
   let httpStatus: number | null = null;
-  const oneAttempt: typeof fetch = async (...args) => {
-    if (attempts >= 1) throw new Error("Live call limit reached");
+  const limitedFetch: typeof fetch = async (...args) => {
+    if (attempts >= maxCalls) {
+      blockedAttempts += 1;
+      throw new Error("Live call limit reached");
+    }
     attempts += 1;
     return fetch(...args);
   };
-  const search: typeof searchAdzunaPage = (input) =>
-    searchAdzunaPage(input, credentials, oneAttempt);
+  const search: typeof searchAdzunaPage = async (input) => {
+    const parsed = adzunaSearchInputSchema.parse(input);
+    const response = await searchAdzunaPage(parsed, credentials, limitedFetch);
+    pages.push({ input: parsed, response });
+    return response;
+  };
   const graph = createScoutGraph(createModel(groq), search);
-  const server = createApp(graph).listen(0, "127.0.0.1");
+  const graphErrors: Array<{
+    threadId: string;
+    name: string;
+    message: string;
+    relevanceIssues?: readonly RelevanceOutputIssue[];
+    skillIssues?: SkillExtractionError["issues"];
+  }> = [];
+  const server = createApp(
+    graph,
+    ({ threadId, error }) => {
+      graphErrors.push({
+        threadId,
+        name: error instanceof Error ? error.name : "UnknownError",
+        message:
+          error instanceof Error ? error.message : "Non-Error graph failure",
+        ...(error instanceof RelevanceOutputError
+          ? { relevanceIssues: error.issues }
+          : {}),
+        ...(error instanceof SkillExtractionError
+          ? { skillIssues: error.issues }
+          : {}),
+      });
+    },
+    maxCalls,
+  ).listen(0, "127.0.0.1");
 
   try {
     if (!server.listening) await once(server, "listening");
@@ -43,11 +92,25 @@ async function verifySearch() {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(request),
-      signal: AbortSignal.timeout(90_000),
+      signal: AbortSignal.timeout(240_000),
     });
     httpStatus = response.status;
     stage = "read_response";
     const body = verificationResponseSchema.parse(await response.json());
+    stage = "read_checkpoint";
+    const snapshot = body.threadId
+      ? await graph.getState({ configurable: { thread_id: body.threadId } })
+      : null;
+    const saved: ScoutStateData | null = snapshot?.values ?? null;
+    const fetchedIds = new Set(
+      pages.flatMap((page) => page.response.results.map((job) => job.id)),
+    );
+    const storedIds = new Set<string>(
+      saved?.postings?.map((job) => job.id) ?? [],
+    );
+    const mergedCorrectly =
+      fetchedIds.size === storedIds.size &&
+      [...fetchedIds].every((id) => storedIds.has(id));
 
     // Retain the run outcome even if fixture serialization or disk writing fails.
     console.log(
@@ -56,6 +119,19 @@ async function verifySearch() {
           httpStatus: response.status,
           status: body.status ?? null,
           adzunaAttempts: attempts,
+          blockedAttempts,
+          maxCalls,
+          pages: pages.map((page) => ({
+            page: page.input.page,
+            query: page.input.query,
+            returnedPostings: page.response.results.length,
+          })),
+          cumulativeUniquePostings: saved?.postings?.length ?? 0,
+          relevantPostings: saved?.relevantPostings?.length ?? 0,
+          mergedCorrectly,
+          searchDecision: saved?.searchDecision ?? null,
+          pendingNodes: snapshot?.next ?? [],
+          graphErrors,
           providerMatchCount: body.searchResponse?.count ?? null,
           returnedPostings: body.searchResponse?.results?.length ?? 0,
         },
@@ -64,11 +140,10 @@ async function verifySearch() {
     );
     if (
       !response.ok ||
-      body.status !== "search_completed" ||
+      !["search_completed", "limited_evidence"].includes(body.status ?? "") ||
       !body.searchResponse
     ) {
       process.exitCode = 1;
-      return;
     }
 
     stage = "save_fixture";
@@ -77,6 +152,11 @@ async function verifySearch() {
         fetchedAt: new Date().toISOString(),
         request,
         response: body,
+        pages,
+        graphState: saved,
+        pendingNodes: snapshot?.next ?? [],
+        graphErrors,
+        verification: { maxCalls, attempts, blockedAttempts, mergedCorrectly },
       },
       secrets,
     );
@@ -106,12 +186,17 @@ async function verifySearch() {
   }
 }
 
-if (process.argv[2] !== "--live") {
-  console.error("Not run: pass --live only after approving one Adzuna call.");
-  process.exitCode = 1;
-} else {
-  await verifySearch().catch(() => {
-    console.error("Verification setup or cleanup failed; no automatic retry.");
+try {
+  const maxCalls = readVerificationBudget(process.argv.slice(2));
+  if (maxCalls === null) {
+    console.error("Not run: pass --live only after approving the call budget.");
     process.exitCode = 1;
-  });
+  } else {
+    await verifySearch(maxCalls);
+  }
+} catch {
+  console.error(
+    "Verification options, setup, or cleanup failed; no automatic retry.",
+  );
+  process.exitCode = 1;
 }

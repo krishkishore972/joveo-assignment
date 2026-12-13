@@ -1,4 +1,7 @@
-import { decideNextSearch } from "../../jobs/search-sufficiency.js";
+import {
+  decideNextSearch,
+  getUnusedTitleVariants,
+} from "../../jobs/search-sufficiency.js";
 import type { ScoutStateData } from "../state.js";
 
 export function checkSufficiency(
@@ -9,6 +12,7 @@ export function checkSufficiency(
     | "searchResponse"
     | "relevantPostings"
     | "searchError"
+    | "maxSearchCalls"
   >,
 ): Pick<ScoutStateData, "searchDecision"> {
   const { searchPlan, searchProgress, searchResponse } = state;
@@ -29,6 +33,11 @@ export function checkSufficiency(
       providerMatchCount: searchResponse.count,
       searchAttempts: searchProgress.searchAttempts,
       broadeningAttempts: searchProgress.broadeningAttempts,
+      maxSearchCalls: state.maxSearchCalls,
+      availableTitleVariants: getUnusedTitleVariants(searchPlan.titleVariants, [
+        ...searchProgress.triedQueries,
+        lastSearch.query,
+      ]).length,
     }),
   };
 }

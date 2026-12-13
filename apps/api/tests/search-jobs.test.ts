@@ -4,22 +4,26 @@ import { createSearchJobsNode } from "../src/agent/nodes/search-jobs.js";
 import type { ScoutStateData } from "../src/agent/state.js";
 import { AdzunaApiError } from "../src/jobs/adzuna-client.js";
 
-const state: Pick<ScoutStateData, "clarity" | "searchPlan" | "searchProgress"> =
-  {
-    clarity: "clear",
-    searchPlan: {
-      country: "in",
-      titleVariants: ["Data Analyst", "BI Analyst"],
-      location: "Bangalore",
-      postedWithinDays: 30,
-      targetPostings: 100,
-    },
-    searchProgress: {
-      lastSearch: null,
-      searchAttempts: 0,
-      broadeningAttempts: 0,
-    },
-  };
+const state: Pick<
+  ScoutStateData,
+  "clarity" | "searchPlan" | "searchProgress" | "maxSearchCalls"
+> = {
+  clarity: "clear",
+  maxSearchCalls: 4,
+  searchPlan: {
+    country: "in",
+    titleVariants: ["Data Analyst", "BI Analyst"],
+    location: "Bangalore",
+    postedWithinDays: 30,
+    targetPostings: 100,
+  },
+  searchProgress: {
+    lastSearch: null,
+    searchAttempts: 0,
+    broadeningAttempts: 0,
+    triedQueries: [],
+  },
+};
 const args = {
   country: "in",
   query: "Data Analyst",
@@ -75,6 +79,7 @@ it("uses the bound model and executes one search from the plan", async () => {
       lastSearch: args,
       searchAttempts: 1,
       broadeningAttempts: 0,
+      triedQueries: ["Data Analyst"],
     },
     searchError: null,
     searchDecision: null,
@@ -94,6 +99,7 @@ it("counts a failed API attempt and returns a sanitized failure update without r
       lastSearch: args,
       searchAttempts: 1,
       broadeningAttempts: 0,
+      triedQueries: ["Data Analyst"],
     },
     searchError: { code: "HTTP_ERROR", status: 429 },
     searchDecision: null,
