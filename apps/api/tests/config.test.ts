@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { readAdzunaConfig, readGroqConfig, readServerConfig } from "../src/config.js";
+import {
+  readAdzunaConfig,
+  readGroqConfig,
+  readServerConfig,
+  readWebOrigins,
+} from "../src/config.js";
 
 describe("server configuration", () => {
   it("defaults to port 4000", () => {
@@ -20,10 +25,12 @@ describe("server configuration", () => {
 
 describe("Adzuna configuration", () => {
   it("reads and trims the existing credential variables", () => {
-    expect(readAdzunaConfig({
-      ADZUNA_API_ID: " test-id ",
-      ADZUNA_API_KEY: " test-key ",
-    })).toEqual({ appId: "test-id", appKey: "test-key" });
+    expect(
+      readAdzunaConfig({
+        ADZUNA_API_ID: " test-id ",
+        ADZUNA_API_KEY: " test-key ",
+      }),
+    ).toEqual({ appId: "test-id", appKey: "test-key" });
   });
 
   it.each([
@@ -33,14 +40,47 @@ describe("Adzuna configuration", () => {
     { ADZUNA_API_ID: " ", ADZUNA_API_KEY: "test-key" },
     { ADZUNA_API_ID: "test-id", ADZUNA_API_KEY: "" },
   ])("rejects missing or blank credentials: %j", (env) => {
-    expect(() => readAdzunaConfig(env)).toThrow("Invalid environment configuration");
+    expect(() => readAdzunaConfig(env)).toThrow(
+      "Invalid environment configuration",
+    );
   });
 
   it("reports the missing field without exposing other credentials", () => {
-    expect(() => readAdzunaConfig({ ADZUNA_API_KEY: "secret-value" }))
-      .toThrow("ADZUNA_API_ID");
-    expect(() => readAdzunaConfig({ ADZUNA_API_KEY: "secret-value" }))
-      .not.toThrow("secret-value");
+    expect(() => readAdzunaConfig({ ADZUNA_API_KEY: "secret-value" })).toThrow(
+      "ADZUNA_API_ID",
+    );
+    expect(() =>
+      readAdzunaConfig({ ADZUNA_API_KEY: "secret-value" }),
+    ).not.toThrow("secret-value");
+  });
+});
+
+describe("Browser origin configuration", () => {
+  it("defaults to the local web dev server", () => {
+    expect(readWebOrigins({})).toEqual(["http://localhost:3000"]);
+  });
+
+  it("normalizes comma-separated origins", () => {
+    expect(
+      readWebOrigins({
+        WEB_ORIGIN: " https://app.example , http://localhost:3001/ ",
+      }),
+    ).toEqual(["https://app.example", "http://localhost:3001"]);
+  });
+
+  it("rejects values that are not http(s) origins", () => {
+    expect(() => readWebOrigins({ WEB_ORIGIN: "not-a-url" })).toThrow(
+      "WEB_ORIGIN",
+    );
+    expect(() => readWebOrigins({ WEB_ORIGIN: "ftp://app.example" })).toThrow(
+      "WEB_ORIGIN",
+    );
+  });
+
+  it("drops empty entries instead of failing", () => {
+    expect(readWebOrigins({ WEB_ORIGIN: "https://app.example," })).toEqual([
+      "https://app.example",
+    ]);
   });
 });
 
@@ -60,12 +100,12 @@ describe("Groq configuration", () => {
   });
 
   it("rejects missing credentials without including environment values", () => {
-    expect(() => readGroqConfig({ UNRELATED_SECRET: "never-print-me" })).toThrow(
-      "GROQ_API_KEY",
-    );
-    expect(() => readGroqConfig({ UNRELATED_SECRET: "never-print-me" })).not.toThrow(
-      "never-print-me",
-    );
+    expect(() =>
+      readGroqConfig({ UNRELATED_SECRET: "never-print-me" }),
+    ).toThrow("GROQ_API_KEY");
+    expect(() =>
+      readGroqConfig({ UNRELATED_SECRET: "never-print-me" }),
+    ).not.toThrow("never-print-me");
   });
 
   it("rejects whitespace-only credentials and model names", () => {

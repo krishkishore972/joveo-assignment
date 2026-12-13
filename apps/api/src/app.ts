@@ -4,17 +4,21 @@ import express, { type ErrorRequestHandler } from "express";
 import { createScoutGraph } from "./agent/graph.js";
 import { hiringRequestSchema, resumeRequestSchema } from "./agent/schemas.js";
 import { searchCallBudgetSchema } from "./jobs/search-sufficiency.js";
+import { readWebOrigins } from "./config.js";
+import { createCorsMiddleware } from "./cors.js";
 import { renderBrief } from "./agent/render-brief.js";
 
 export function createApp(
   graph?: ReturnType<typeof createScoutGraph>,
   reportGraphError?: (failure: { threadId: string; error: unknown }) => void,
   maxSearchCalls = 4,
+  webOrigins: readonly string[] = readWebOrigins(),
 ) {
   const callBudget = searchCallBudgetSchema.parse(maxSearchCalls);
   const app = express();
 
   app.disable("x-powered-by");
+  app.use(createCorsMiddleware(webOrigins));
   app.use(express.json({ limit: "100kb" }));
 
   app.get("/health", (_req, res) => {

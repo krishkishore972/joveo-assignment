@@ -11,12 +11,13 @@ The Turborepo scaffold is initialized. It contains a Next.js starter application
 and shared UI, linting, and TypeScript configuration packages.
 
 The Express API implements clarification/resume, budgeted Adzuna search, evidence
-analysis, and validated JSON/Markdown briefs. Two real sample runs are committed
-under `samples/`, and the design is described in
-[`docs/write-up.md`](docs/write-up.md). The web application is still the starter UI.
+analysis, and validated JSON/Markdown briefs. The Next.js web app in `apps/web`
+drives that API: a request form, a clarification round, long-run progress, the full
+brief, and JSON/Markdown downloads. Two real sample runs are committed under
+`samples/`, and the design is described in
+[`docs/write-up.md`](docs/write-up.md).
 
-Remaining before submission: clean-install verification, a short walkthrough,
-repository publication, and the optional web flow.
+Remaining before submission: a short walkthrough and repository publication.
 
 ## Repository structure
 
@@ -25,7 +26,8 @@ repository publication, and the optional web flow.
 ├── apps/
 │   ├── api/                      # Express API, LangGraph workflow, and tests
 │   └── web/                      # Next.js application (workspace: web)
-│       ├── app/                  # App Router pages, layout, and styles
+│       ├── app/                  # App Router pages, components, and styles
+│       ├── lib/                  # API client, shared types, and formatters
 │       ├── public/               # Static assets
 │       ├── next.config.js
 │       └── package.json
@@ -87,9 +89,17 @@ Run commands from the repository root.
 
 4. Open [http://localhost:3000](http://localhost:3000).
 
-The web UI is currently the Next.js starter. The talent-agent API runs separately
-with `pnpm --filter api dev`; copy `apps/api/.env.example` to `apps/api/.env` and
-provide Groq and Adzuna credentials.
+The web app and the API run separately. Copy `apps/api/.env.example` to
+`apps/api/.env` and provide Groq and Adzuna credentials; copy
+`apps/web/.env.example` to `apps/web/.env.local` if the API is not on
+`http://localhost:4000`. `NEXT_PUBLIC_API_URL` is embedded in the browser bundle,
+so it must never hold a secret.
+
+The web app calls the API directly from the browser, so the API sets CORS headers
+for the origins in `WEB_ORIGIN` (comma-separated, default
+`http://localhost:3000`). Set it to the deployed web origin before running the API
+on EC2. The API's `PORT`, credentials, and `WEB_ORIGIN` are server-only; only
+`NEXT_PUBLIC_API_URL` belongs in the web build.
 
 `POST /requests` assesses clarity and pauses for clarification if necessary.
 `POST /requests/:threadId/resume` continues a paused thread with `{ "answer": "..." }`.
@@ -398,10 +408,10 @@ disclosed rather than replaced with invented numbers.
 Two real runs are committed under `samples/`, both produced through the HTTP API
 with a one-call Adzuna budget:
 
-| Sample | Input | Outcome |
-| --- | --- | --- |
-| `samples/clear/` | `Data Analyst`, `Bangalore` | HTTP 201 `limited_evidence`; 50 retrieved, 13 relevant/37 excluded; brief valid; 22 Groq HTTP attempts including TPM waits |
-| `samples/ambiguous/` | `Engineer`, `Texas` | Asked two questions (discipline, city vs statewide); resumed with `Software Engineer ... statewide Texas`; HTTP 201 `limited_evidence`; 50 retrieved, 24 relevant/26 excluded; brief valid; 37 attempts |
+| Sample               | Input                       | Outcome                                                                                                                                                                                                 |
+| -------------------- | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `samples/clear/`     | `Data Analyst`, `Bangalore` | HTTP 201 `limited_evidence`; 50 retrieved, 13 relevant/37 excluded; brief valid; 22 Groq HTTP attempts including TPM waits                                                                              |
+| `samples/ambiguous/` | `Engineer`, `Texas`         | Asked two questions (discipline, city vs statewide); resumed with `Software Engineer ... statewide Texas`; HTTP 201 `limited_evidence`; 50 retrieved, 24 relevant/26 excluded; brief valid; 37 attempts |
 
 Each folder holds the request, API response, validated brief (`brief.json`), rendered
 report (`brief.md`), redacted graph state (`state.json`), and `run-notes.md`; the
@@ -426,11 +436,11 @@ and pay period. Skill confidence is capped at Low/Medium for these sample sizes.
 - [x] Normalize salaries and skill aliases; calculate traceable statistics.
 - [x] Generate validated JSON and readable Markdown briefs.
 - [x] Handle vague answers, sparse results, missing salaries, and API failures.
-- [x] Add tests (326) and a minimal HTTP API for clarification and report downloads.
-- [x] Add `.env.example` without secrets.
+- [x] Add tests (333) and the HTTP API for clarification, runs, and downloads.
+- [x] Add `.env.example` files (API and web) without secrets.
 - [x] Save two real sample runs in `samples/`: clear and ambiguous requests.
 - [x] Add the one-page architecture and limitations write-up (`docs/write-up.md`).
-- [ ] Add the optional web UI (submit request, answer questions, download reports).
+- [x] Add the web UI: request form, clarification, progress, brief, and downloads.
 - [ ] Record the 2–3 minute walkthrough.
 
 ## Secrets and submission safety
@@ -460,6 +470,9 @@ and pay period. Skill confidence is capped at Low/Medium for these sample sizes.
 - Salary statistics require an explicit currency and pay period and are omitted
   when those are missing or inferred; no FX conversion or annualization.
 - `MemorySaver` keeps checkpoints in process memory. A restart loses resumable
-  threads; this is intentional for the assessment.
-- There is no web UI yet; the API is exercised with `curl` and the verification
-  scripts.
+  threads; this is intentional for the assessment. The web app surfaces this as a
+  "run not found" error on a paused thread and asks for a new search.
+- The web app has no authentication and keeps run state only in browser memory.
+  Refreshing the page discards the current result; there is no run history.
+- Browser calls go to the API directly (no Vercel proxy), so the API must expose
+  CORS for the web origin and end requests within the browser's network timeout.

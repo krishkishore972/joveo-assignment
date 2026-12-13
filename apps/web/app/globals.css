@@ -1,12 +1,66 @@
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+
+  --background: #f5f6f8;
+  --surface: #ffffff;
+  --surface-soft: #f0f2f5;
+  --foreground: #101828;
+  --muted: #475467;
+  --border: #e4e7ec;
+
+  --accent: #4f46e5;
+  --accent-strong: #4338ca;
+  --accent-contrast: #ffffff;
+
+  --success: #047857;
+  --success-soft: #d1fae5;
+  --warning: #b45309;
+  --warning-soft: #fef3c7;
+  --danger: #b42318;
+  --danger-soft: #fee4e2;
+  --info-soft: #eef2ff;
+
+  --shadow:
+    0 1px 2px rgba(16, 24, 40, 0.05),
+    0 12px 32px rgba(16, 24, 40, 0.07);
+  --background-glow: radial-gradient(
+    1200px 600px at 50% -10%,
+    rgba(79, 70, 229, 0.14),
+    transparent 62%
+  );
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    color-scheme: dark;
+
+    --background: #080b12;
+    --surface: #101623;
+    --surface-soft: #182133;
+    --foreground: #e6eaf2;
+    --muted: #98a2b3;
+    --border: #26324a;
+
+    --accent: #818cf8;
+    --accent-strong: #a5b4fc;
+    --accent-contrast: #0a0d14;
+
+    --success: #6ee7b7;
+    --success-soft: #0d2f25;
+    --warning: #fcd34d;
+    --warning-soft: #3a2a08;
+    --danger: #fca5a5;
+    --danger-soft: #3b1515;
+    --info-soft: #1b1f3b;
+
+    --shadow:
+      0 1px 2px rgba(0, 0, 0, 0.5),
+      0 16px 40px rgba(0, 0, 0, 0.45);
+    --background-glow: radial-gradient(
+      1200px 600px at 50% -10%,
+      rgba(129, 140, 248, 0.16),
+      transparent 62%
+    );
   }
 }
 
@@ -17,8 +71,19 @@ body {
 }
 
 body {
+  background-color: var(--background);
+  background-image: var(--background-glow);
+  background-repeat: no-repeat;
   color: var(--foreground);
-  background: var(--background);
+  font-family:
+    var(--font-geist-sans),
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
 }
 
 * {
@@ -32,19 +97,21 @@ a {
   text-decoration: none;
 }
 
-.imgDark {
-  display: none;
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
 
-  .imgLight {
-    display: none;
-  }
-  .imgDark {
-    display: unset;
-  }
+::selection {
+  background: var(--accent);
+  color: var(--accent-contrast);
 }
