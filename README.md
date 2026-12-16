@@ -7,17 +7,16 @@ recommendations.
 
 ## Current status
 
-The Turborepo scaffold is initialized. It contains a Next.js starter application
-and shared UI, linting, and TypeScript configuration packages.
-
 The Express API implements clarification/resume, budgeted Adzuna search, evidence
 analysis, and validated JSON/Markdown briefs. The Next.js web app in `apps/web`
 drives that API: a request form, a clarification round, long-run progress, the full
 brief, and JSON/Markdown downloads. Two real sample runs are committed under
 `samples/`, and the design is described in
-[`docs/write-up.md`](docs/write-up.md).
+[`docs/write-up.md`](docs/write-up.md). A Mermaid overview of the graph is in
+[`docs/agent-graph.md`](docs/agent-graph.md).
 
-Remaining before submission: a short walkthrough and repository publication.
+The implementation, samples, write-up and [demo walkthrough](https://youtu.be/8MVU2iN_pr0)
+are complete. Live deployment is optional and is not part of the repository.
 
 ## Repository structure
 
@@ -441,7 +440,7 @@ and pay period. Skill confidence is capped at Low/Medium for these sample sizes.
 - [x] Save two real sample runs in `samples/`: clear and ambiguous requests.
 - [x] Add the one-page architecture and limitations write-up (`docs/write-up.md`).
 - [x] Add the web UI: request form, clarification, progress, brief, and downloads.
-- [ ] Record the 2–3 minute walkthrough.
+- [x] Record the walkthrough: [Talent Market Scout Walkthrough](https://youtu.be/8MVU2iN_pr0).
 
 ## Secrets and submission safety
 
@@ -450,11 +449,9 @@ and pay period. Skill confidence is capped at Low/Medium for these sample sizes.
 - Keep credentials out of browser code, logs, and exported samples.
 - Published source links drop Adzuna's `utm_source` application ID during
   normalization, so exported briefs cannot leak it.
-- **The confidential assessment PDF is currently tracked in git history.** It must
-  be removed from history (not only the working tree) before the repository is
-  published. It remains in the working directory only as local reference.
 - The final submission needs a public repository, setup instructions, two sample
-  runs with JSON and Markdown output, a one-page write-up, and a demo walkthrough.
+  runs with JSON and Markdown output, a one-page write-up, and a 2–3 minute demo
+  walkthrough.
 
 ## Known limitations
 

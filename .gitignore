@@ -17,8 +17,6 @@ node_modules
 # Local captured data (API fixtures, logs); never commit
 .local/
 
-# Confidential assessment; never include in the public submission
-Joveo_Talent_Agent_Assessment.pdf
 
 # Testing
 coverage

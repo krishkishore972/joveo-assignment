@@ -52,7 +52,6 @@ The assignment PDF is the source specification; keep it out of the public repo.
 - Keep source posting IDs/URLs and contributing counts so findings are traceable.
 - Start with an in-memory checkpointer, explicitly documenting that restarting
   the server loses runs. Restart persistence is not a minimum requirement.
-- The confidential PDF must not be included in a graph scan, samples, or exports.
 
 ## Workflow
 

@@ -16,8 +16,7 @@ File paths below are proposed locations, not claims that files already exist.
 ### 2. Prove provider access and protect secrets — 30–60 minutes
 - [ ] One real jobs API request returns usable postings for a supported location.
 - [ ] One LLM call demonstrates tool calling and Zod structured output.
-- [ ] Document required variables in `.env.example`; verify local keys and the
-  assessment PDF are excluded from Git tracking.
+- [ ] Document required variables in `.env.example`; verify local keys are excluded from Git tracking.
 - Verify: server-side smoke calls; inspect staged/tracked paths without exposing keys.
 - Dependencies: 1 and user-provided provider decisions.
 - Scope: medium; API package, environment loader, provider clients, ignore/example files.
@@ -239,14 +238,12 @@ also passed; relevance/extraction quality still needs review before submission.
 - [x] Install from lockfile in a clean environment; documented build/check/test commands pass.
 - [ ] Run a fresh clear request and ambiguous request; inspect numbers and exports.
   Deferred: only one Adzuna call remains, and the committed samples are the live evidence.
-- [x] Confirm secrets are not tracked. The assessment PDF **is tracked at HEAD**
-  (introduced in `e3fbc54`) and must be purged from history before publication.
+- [x] Confirm secrets are not tracked.
 - [x] Clean copy of the tree (no `node_modules`, `.env`, `.local`) installs with
   `pnpm install --frozen-lockfile` in 8s; `pnpm check-types`, `pnpm build`,
   `pnpm lint`, and 326 API tests pass. `.env.example` documents every variable.
   Tracked files contain no credential patterns; `.env`, `.local/`, `dist`, and
-  `.next/` are ignored. Remaining risk: the 188 KB assessment PDF at HEAD and in
-  `e3fbc54`; nothing else untracked or suspicious appears in the tree.
+  `.next/` are ignored; nothing else untracked or suspicious appears in the tree.
 - Verify: record actual command outcomes here; do not claim unrun checks passed.
 - Dependencies: 12–13. Scope: verification; focused fixes only.
 
